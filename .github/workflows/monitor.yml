@@ -2,26 +2,27 @@ name: Portfolio monitor
 
 on:
   schedule:
-    # Cada hora, minuto 7. Plan gratuito con repo privado: 2.000 min/mes;
-    # cada ejecución ≈ 2 min → cada hora ≈ 1.450 min/mes.
+    # Cada hora, minuto 7 (evita la congestión de GitHub en el minuto 0).
+    # Plan gratuito con repo privado: 2.000 min/mes. Cada ejecución ≈ 2 min
+    # → cada hora ≈ 1.450 min/mes. Más frecuente superaría el límite gratuito.
     - cron: "7 * * * *"
-  workflow_dispatch:
+  workflow_dispatch:        # botón "Run workflow" para lanzarlo a mano
 
 concurrency:
-  group: portfolio-monitor
+  group: portfolio-monitor  # nunca dos ejecuciones a la vez
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: write           # para guardar el estado actualizado en el repo
 
 jobs:
   monitor:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -30,9 +31,9 @@ jobs:
           HELIUS_API_KEY:   ${{ secrets.HELIUS_API_KEY }}
           TELEGRAM_TOKEN:   ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TZ: Europe/Madrid
+          TZ: Europe/Madrid          # fechas del resumen diario e historial en hora de España
           PYTHONUTF8: "1"
-          ORCA_DISABLED: "1"
+          ORCA_DISABLED: "1"         # sin posiciones Orca activas; quitar si abres una
         run: python -u portfolio_monitor.py
 
       - name: Guardar estado en el repositorio
@@ -50,9 +51,9 @@ jobs:
 
       - name: Dashboard descargable (7 días)
         if: success() || failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: dashboard
           path: portfolio_dashboard.html
+          archive: false            # se descarga el .html directamente, sin zip
           retention-days: 7
           if-no-files-found: ignore
