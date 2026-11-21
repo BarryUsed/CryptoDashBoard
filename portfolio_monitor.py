@@ -288,10 +288,14 @@ def main():
         _now_local = now_utc()                 # str "YYYY-MM-DD HH:MM:SS UTC+N"
         _today_str = _now_local[:10]
         _hour      = int(_now_local[11:13])
+        # Hora local a partir de la cual se envía el resumen diario (env SUMMARY_HOUR, por defecto 8)
+        SUMMARY_HOUR = int(os.environ.get("SUMMARY_HOUR", "8"))
         if not SUMMARY_ONCE_PER_DAY:
             send_daily_summary(pstate, grand_total, pstate.get("history", []), kamino_data, jup_lend,
                                aave_arb, aave_base, prices, orca_data=orca_data,
                                fetch_errors=fetch_errors, rewards=jup_rewards)
+        elif pstate.get("last_summary_date") != _today_str and _hour < SUMMARY_HOUR:
+            pass   # el resumen diario (con el dashboard adjunto) sale a partir de SUMMARY_HOUR
         elif pstate.get("last_summary_date") != _today_str:
             # Con datos incompletos se espera a un ciclo limpio; a partir de las
             # 20:00 se envía igualmente (marcando qué falló) para no quedarse sin resumen.
