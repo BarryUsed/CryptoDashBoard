@@ -7,6 +7,11 @@ on:
     # → cada hora ≈ 1.450 min/mes. Más frecuente superaría el límite gratuito.
     - cron: "7 * * * *"
   workflow_dispatch:        # botón "Run workflow" para lanzarlo a mano
+    inputs:
+      enviar_dashboard:
+        description: "Enviar el dashboard HTML a Telegram"
+        type: boolean
+        default: true
 
 concurrency:
   group: portfolio-monitor  # nunca dos ejecuciones a la vez
@@ -35,6 +40,17 @@ jobs:
           PYTHONUTF8: "1"
           ORCA_DISABLED: "1"         # sin posiciones Orca activas; quitar si abres una
         run: python -u portfolio_monitor.py
+
+      - name: Enviar dashboard a Telegram (ejecución manual)
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.enviar_dashboard
+        env:
+          TELEGRAM_TOKEN:   ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -sS -f -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendDocument" \
+            -F chat_id="${TELEGRAM_CHAT_ID}" \
+            -F caption="Dashboard $(TZ=Europe/Madrid date '+%Y-%m-%d %H:%M')" \
+            -F document=@portfolio_dashboard.html > /dev/null && echo "Dashboard enviado"
 
       - name: Guardar estado en el repositorio
         if: success() || failure()
