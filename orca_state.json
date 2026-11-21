@@ -1,0 +1,100 @@
+{
+  "positions": {},
+  "closed_positions": {
+    "AM1cfCLiMSA1skQaDir91RtCiKyv2cvP2aUaaD24ctmN": {
+      "pair": "SOL/ORCA",
+      "nft_mint": "83Kjuh37GcQ8vFtXa5wS2bhhpzCiDdut3cvLZGuBYeaZ",
+      "whirlpool": "Hxw77h9fEx598afiiZunwHaX3vYu9UskDk9EpPNZp1mG",
+      "first_seen": "2026-05-25 19:37:30 UTC",
+      "entry": {
+        "ts": "2026-05-25 19:37:30 UTC",
+        "amount_a": 19.73862765,
+        "amount_b": 1261.103015313,
+        "sym_a": "SOL",
+        "sym_b": "ORCA",
+        "price_a_usd": 85.60795197946048,
+        "price_b_usd": 1.4479973896498082,
+        "value_usd": 3515.8573622885356
+      },
+      "harvests": [
+        {
+          "sig": "42TLUb3ppQa2TeKqHQZVFXir2CfpkQ9K7S7zE1Z9R3aeP3shG5VwLHAPsD2y3aXvq4K7ePkMA4KyebPPXTaQeAVG",
+          "time": 1779517359,
+          "amount_a": 0.207670249,
+          "amount_b": 12.088607,
+          "value_usd": 34.29,
+          "hist_prices": true
+        },
+        {
+          "sig": "5AmrXPMCnKaNQ8dwZCwAGasJ1nHbCdzetzxusS5umwS9q8G6syNzyz3N5nprLnbhrvh9VfLmDwp84NvVQH6nyf3C",
+          "time": 1779705523,
+          "amount_a": 0.122214169,
+          "amount_b": 7.714627,
+          "value_usd": 21.47,
+          "hist_prices": true
+        },
+        {
+          "sig": "Jxwt4b4F3t2vHYAxJsk8qM7JBuaehozQBki5uZG8WK74U7D8vY8Gqi26dGP36HECy2AkkhUrVSiQiBcHDw7j2rU",
+          "time": 1779954744,
+          "amount_a": 0.09696904,
+          "amount_b": 7.601012,
+          "value_usd": 17.69,
+          "hist_prices": true
+        },
+        {
+          "sig": "66KAjjJDkQGDT4mtCDC2QR9hQUCsQQRHTs8JYmGwMGEuuRwAtxiFKnT6eSyz5HbaZPoFRcMuoj8tPhvYr7BuZPeG",
+          "time": 1780130102,
+          "amount_a": 0.172043314,
+          "amount_b": 10.534988,
+          "value_usd": 27.57,
+          "hist_prices": true
+        }
+      ],
+      "last_sig": "66KAjjJDkQGDT4mtCDC2QR9hQUCsQQRHTs8JYmGwMGEuuRwAtxiFKnT6eSyz5HbaZPoFRcMuoj8tPhvYr7BuZPeG",
+      "cur_value_usd": 3063.3966,
+      "fee_owed_a_raw": 0,
+      "fee_owed_b_raw": 0,
+      "status": "OUT_OF_RANGE",
+      "in_range": false,
+      "last_notified_status": "OUT_OF_RANGE",
+      "hodl_usd": 3165.5581,
+      "il_usd": -102.1615,
+      "pending_fee_a_raw": 0,
+      "pending_fee_b_raw": 0,
+      "closed_at": "2026-06-01 07:30:39 UTC"
+    },
+    "6wFB8HVgeWj4unXvTci8K4Bmr83KU9LFJTtaywebLHSh": {
+      "pair": "SOL/USDC",
+      "nft_mint": "95FvJ7KjsFeExWadYemqnjw2qVe7U2viwMbXhaBee2Q2",
+      "whirlpool": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+      "tick_lower": -25336,
+      "tick_upper": -24936,
+      "first_seen": "2026-06-01 07:55:33 UTC",
+      "entry": {
+        "ts": "2026-06-01 07:55:33 UTC",
+        "amount_a": 21.428355606,
+        "amount_b": 1267.655642398,
+        "sym_a": "SOL",
+        "sym_b": "USDC",
+        "price_a_usd": 80.73572009970454,
+        "price_b_usd": 1.0,
+        "value_usd": 2997.689362832294
+      },
+      "harvests": [],
+      "last_sig": "Rk1dudgwKCqVxS6zxAHnRkoq9GrDe7mk66MiRqYRXUyGvDX3TPmbs2qZLqUDtr9Z3o9jnNeACXQgier7RppkAfg",
+      "cur_value_usd": 2697.1301,
+      "pending_fee_a_raw": 187517855,
+      "pending_fee_b_raw": 14517333,
+      "fee_owed_a_raw": 16966345,
+      "fee_owed_b_raw": 1340058,
+      "hodl_usd": 2807.7547,
+      "il_usd": -110.6245,
+      "status": "OUT_OF_RANGE",
+      "in_range": false,
+      "last_notified_status": "OUT_OF_RANGE",
+      "closed_at": "2026-06-03 21:20:03 UTC"
+    }
+  },
+  "wallet": "G5LANQW2P1L4ezmTP3Z9juqG3PAsZxQtfohv3m4C4QS6",
+  "updated": "2026-10-31 13:18:58 UTC"
+}

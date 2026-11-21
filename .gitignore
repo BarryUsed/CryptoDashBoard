@@ -1,0 +1,28 @@
+# Credenciales — NUNCA versionar
+.env
+
+# Logs
+*.log
+*.log.old
+
+# Estado persistente: SÍ se versiona (GitHub Actions lo necesita entre ejecuciones;
+# el repositorio es privado). Los backups no.
+baseline_*
+compare_baseline.py
+
+# Salidas generadas en cada ciclo (el dashboard sí se versiona para descargarlo)
+orca_dashboard.html
+orca_whirlpools_cache.json
+
+# Carpetas locales
+_to_delete/
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+
+# Locks y temporales
+*.lock
+*.tmp
+*.bak*
