@@ -1,12 +1,9 @@
 name: Portfolio monitor
 
 on:
-  schedule:
-    # Cada hora, minuto 7 (evita la congestión de GitHub en el minuto 0).
-    # Plan gratuito con repo privado: 2.000 min/mes. Cada ejecución ≈ 2 min
-    # → cada hora ≈ 1.450 min/mes. Más frecuente superaría el límite gratuito.
-    - cron: "7 * * * *"
-  workflow_dispatch:        # botón "Run workflow" para lanzarlo a mano
+  # Sin "schedule": lo lanza cron-job.org cada hora (minuto 7) mediante la API
+  # de GitHub, porque el programador de GitHub se salta ejecuciones.
+  workflow_dispatch:        # cron-job.org y el botón "Run workflow"
     inputs:
       enviar_dashboard:
         description: "Enviar el dashboard HTML a Telegram"
