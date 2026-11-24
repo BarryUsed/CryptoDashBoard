@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """pm_render_dashboard — make_dashboard y alertas de salud."""
 import datetime as _dt
-from pm_config          import ALERT_HF_CRITICAL_ONLY
+from pm_config          import ALERT_HF_CRITICAL_ONLY, ALERT_DIGEST
 from pm_render_base     import *
 from pm_render_base     import _fmt_axis_usd
 from pm_utils           import _tok_color
@@ -379,7 +379,7 @@ def _position_buffers(kamino_data, jup_lend, aave_arb, aave_base):
         triggered = buffer < DELEVERAGE_BUFFER_MIN
         repay = (debt * (1 - cur_px * (1 - t) / liq_px) if triggered
                  else debt * frac_trigger)
-        out.append({"label": label, "sym": {"wSOL": "SOL"}.get(sym, sym),
+        out.append({"label": label, "pk": (k.get("pubkey") or "")[:8], "sym": {"wSOL": "SOL"}.get(sym, sym),
                     "buffer_pct": buffer, "act_px": act_px,
                     "dist_pct": (cur_px - act_px) / cur_px * 100,
                     "act_drop_pct": None, "repay_usd": max(0.0, repay),
@@ -936,6 +936,36 @@ def send_daily_summary(pstate, grand_total, history, kamino_data, jup_lend,
         lines.append("\U0001f3c6 Cerca del objetivo (+75%):")
         lines.extend(near_target)
         lines.append("")
+    # Avisos agrupados (ALERT_DIGEST): todo lo que está en alerta, una vez al día
+    if ALERT_DIGEST:
+        _dg = []
+        _n_warn = sum(1 for _h, _l in all_hf if HEALTH_FACTOR_ALERT <= _h < HEALTH_FACTOR_WARNING)
+        if _n_warn:
+            _dg.append("  \u2022 %d posici\u00f3n(es) con HF por debajo de %.1f (ver Health Factors)" % (_n_warn, HEALTH_FACTOR_WARNING))
+        if history:
+            _pk = max(h["total"] for h in history)
+            _dd = (grand_total - _pk) / _pk * 100 if _pk > 0 else 0
+            if _dd <= -DRAWDOWN_ALERT_PCT:
+                _dg.append("  \u2022 Drawdown %.1f%% desde el m\u00e1ximo (%s)" % (_dd, fmt_usd(_pk)))
+        _rk = portfolio_risk_metrics(kamino_data, jup_lend, aave_arb, aave_base)
+        if _rk and _rk.get("ltv_pct") is not None and _rk["ltv_pct"] >= LTV_ALERT_PCT:
+            _dg.append("  \u2022 LTV global %.1f%% (umbral %.0f%%)" % (_rk["ltv_pct"], LTV_ALERT_PCT))
+        _apys = [h.get("apy") for h in (history or []) if h.get("apy") is not None]
+        _st = 0
+        for _v in reversed(_apys):
+            if _v < 0:
+                _st += 1
+            else:
+                break
+        if _st >= APY_NEG_DAYS_ALERT:
+            _dg.append("  \u2022 APY neto negativo %d d\u00edas seguidos (hoy %.1f%%)" % (_st, _apys[-1]))
+        for _b in _position_buffers(kamino_data, jup_lend, aave_arb, aave_base):
+            if _b["buffer_pct"] < DELEVERAGE_BUFFER_MIN + 5:
+                _dg.append("  \u2022 %s: colch\u00f3n %.1f%% (umbral de acci\u00f3n %.0f%%)" % (_b["label"], _b["buffer_pct"], DELEVERAGE_BUFFER_MIN))
+        if _dg:
+            lines.append("\u26a0\ufe0f En alerta:")
+            lines.extend(_dg)
+            lines.append("")
     # G/P por posición desde la apertura (capital propio vs valor actual)
     _gp_lines, _gp_tot_n, _gp_tot_c = [], 0.0, 0.0
     _ke = pstate.get("kamino_entries", {})
@@ -2158,13 +2188,19 @@ def _check_hf_alert(pstate, key, label, hf):
         return (now - last).total_seconds() >= hours * 3600
 
     if hf < HEALTH_FACTOR_ALERT:
-        if _cooldown_passed("DANGER", 1):
+        if _cooldown_passed("DANGER", 0.2):   # ~cada ejecución: cada 15 min en vigilancia, cada hora si no
             msg = "\U0001f6a8 HF CRÍTICO en %s: %.3f — liquidación inminente (umbral %.2f)" % (
                 label, hf, HEALTH_FACTOR_ALERT)
             send_telegram(msg)
             _log_alert(pstate, "\U0001f6a8 %s HF=%.3f CRÍTICO" % (label, hf))
             sent_ts[key] = now.isoformat()
         notified[key] = "DANGER"
+    elif ALERT_DIGEST and hf < HEALTH_FACTOR_WARNING:
+        # Modo agrupado: el aviso temprano (HF < 2.0) va en el resumen diario.
+        if prev == "DANGER":
+            send_telegram("\u2705 %s sale de la zona cr\u00edtica: HF %.3f (cr\u00edtico %.2f)" % (label, hf, HEALTH_FACTOR_ALERT))
+            _log_alert(pstate, "\u2705 %s HF=%.3f fuera de cr\u00edtico" % (label, hf))
+        notified[key] = "WARNING"
     elif (not ALERT_HF_CRITICAL_ONLY) and hf < HEALTH_FACTOR_WARNING:
         if _cooldown_passed("WARNING", 6):
             msg = "⚠️ HF en alerta en %s: %.3f — riesgo elevado (crítico %.2f)" % (
@@ -2174,7 +2210,7 @@ def _check_hf_alert(pstate, key, label, hf):
             sent_ts[key] = now.isoformat()
         notified[key] = "WARNING"
     else:
-        if prev in ("DANGER", "WARNING"):
+        if prev == "DANGER" or (prev == "WARNING" and not ALERT_DIGEST):
             msg = "✅ HF recuperado en %s: %.3f" % (label, hf)
             send_telegram(msg)
             _log_alert(pstate, "✅ %s HF=%.3f OK" % (label, hf))
@@ -2232,6 +2268,9 @@ def check_portfolio_alerts(pstate, history, grand_total, ltv_pct=None, apy=None,
 
     def _fire(key, active, msg_on, log_on, msg_off, cooldown_h=12):
         prev = st_state.get(key)
+        if ALERT_DIGEST and not key.startswith("delev_"):
+            st_state[key] = "ON" if active else "OFF"   # va agrupado en el resumen diario
+            return
         def _cooldown_passed():
             if prev != "ON":
                 return True
@@ -2297,7 +2336,8 @@ def check_portfolio_alerts(pstate, history, grand_total, ltv_pct=None, apy=None,
 
     # 4. Colchón de liquidación bajo el umbral de desapalancamiento
     for b in _position_buffers(kamino_data, jup_lend, aave_arb, aave_base):
-        key = "delev_%s" % b["label"].lower().replace(" ", "_").replace("/", "_")
+        # clave por posición (pubkey): dos posiciones con el mismo par no se pisan
+        key = "delev_%s" % (b.get("pk") or b["label"].lower().replace(" ", "_").replace("/", "_"))
         _fire(
             key, b["triggered"],
             "\U0001fa82 Desapalancar %s: colchón %.1f%% < %.0f%%. Repagar ~%s "

@@ -69,13 +69,15 @@ ALERTS_PAUSED = False
 # Activa/desactiva cada tipo por separado. Config actual (elección del usuario):
 # SOLO Health Factor crítico y el resumen 1×/día; el resto en pausa.
 ALERT_HF               = True    # 1. Health Factor de préstamos (AAVE/Kamino/Jup Lend)
-ALERT_HF_CRITICAL_ONLY = True    #    solo crítico (HF < HEALTH_FACTOR_ALERT); ignora el warning (< 2.0)
-ALERT_TARGET           = False   # 2. objetivo +75% ROI
-ALERT_PORTFOLIO        = False   # 3. drawdown / LTV / APY neto negativo
+ALERT_HF_CRITICAL_ONLY = False   #    solo crítico (HF < HEALTH_FACTOR_ALERT); ignora el warning (< 2.0)
+ALERT_TARGET           = True    # 2. objetivo +75% ROI
+ALERT_PORTFOLIO        = True    # 3. drawdown / LTV / APY neto negativo
 ALERT_SUMMARY          = True    # 4. resumen periódico del portfolio
 SUMMARY_ONCE_PER_DAY   = True    #    enviar el resumen solo 1 vez al día (no en cada corrida)
 SUMMARY_PARTIAL_AFTER_HOUR = 20     #    si hay fallos de API se espera a un ciclo limpio hasta esta hora local
 ALERT_ORCA             = False   # 5. rango de pools de Orca (su tarea 'vigilante-orca-rango' está además desactivada)
+ALERT_DIGEST           = True    # avisos no urgentes (HF < 2.0, drawdown, LTV, APY) agrupados en el resumen diario;
+                                 # al momento solo: HF crítico, salida de crítico, desapalancamiento, objetivo y liquidación
 # ROI objetivo para alertas y sección Potenciales
 ROI_TARGET = 0.75
 # Stablecoins — no muestran precio de entrada ni objetivo

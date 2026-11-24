@@ -12,7 +12,7 @@ for _stream in (sys.stdout, sys.stderr):
             pass
 
 from pm_config import *
-from pm_utils  import (send_telegram_document, fetch_prices, fetch_wallet_tokens, fetch_evm_wallet_tokens,
+from pm_utils  import (send_telegram, send_telegram_document, fetch_prices, fetch_wallet_tokens, fetch_evm_wallet_tokens,
                        now_utc, fmt_usd, fmt_amount, cg_price)
 from pm_fetch  import (load_orca_data, fetch_merkl_rewards, fetch_aave, fetch_aave_multi,
                        fetch_kamino, fetch_jupiter,
@@ -282,6 +282,24 @@ def main():
                                    apy=_apy["apy"] if _apy else None,
                                    kamino_data=kamino_data, jup_lend=jup_lend,
                                    aave_arb=aave_arb, aave_base=aave_base)
+
+    # -- Vigilancia cada 15 min mientras haya HF crítico (GitHub Actions) -------
+    # El workflow lee vigilancia.flag y activa/desactiva vigilancia.yml (*/15).
+    _hf_min = _risk["hf_min"] if (_risk and _risk.get("hf_min") is not None) else None
+    _crit   = _hf_min is not None and _hf_min < HEALTH_FACTOR_ALERT
+    try:
+        with open(os.path.join(BASE_DIR, "vigilancia.flag"), "w") as _fh:
+            _fh.write("1" if _crit else "0")
+    except OSError:
+        pass
+    if not ALERTS_PAUSED:
+        if _crit and not pstate.get("vigilancia"):
+            send_telegram("\U0001f50e Vigilancia activada: HF cr\u00edtico (%.3f). Compruebo cada 15 minutos "
+                          "hasta que se recupere." % _hf_min)
+        elif not _crit and pstate.get("vigilancia"):
+            send_telegram("\u2705 Vigilancia desactivada: ning\u00fan HF cr\u00edtico (m\u00ednimo %s). "
+                          "Vuelvo a comprobar cada hora." % (("%.3f" % _hf_min) if _hf_min else "\u2014"))
+    pstate["vigilancia"] = _crit
 
     # -- Resumen del portfolio (1×/día si SUMMARY_ONCE_PER_DAY) ----------------
     if not ALERTS_PAUSED and ALERT_SUMMARY:
