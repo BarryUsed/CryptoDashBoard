@@ -326,8 +326,11 @@ def main():
                 if _ok:
                     pstate["last_summary_date"] = _today_str
                     # El dashboard completo, adjunto para abrirlo desde el móvil
-                    send_telegram_document(DASHBOARD_FILE,
-                                           "Dashboard %s" % _now_local[:16])
+                    if send_telegram_document(DASHBOARD_FILE,
+                                              "Dashboard %s" % _now_local[:16]):
+                        # Aviso al workflow: el HTML ya se envió en este ciclo (evita duplicarlo)
+                        with open("dashboard_enviado.flag", "w") as _f:
+                            _f.write("1")
                 else:
                     print("  ! Resumen diario no entregado — se reintentará en el próximo ciclo")
 
