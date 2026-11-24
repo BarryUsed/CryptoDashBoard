@@ -23,7 +23,7 @@ permissions:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
 
@@ -40,6 +40,28 @@ jobs:
           PYTHONUTF8: "1"
           ORCA_DISABLED: "1"         # sin posiciones Orca activas; quitar si abres una
         run: python -u portfolio_monitor.py
+
+      - name: Vigilancia cada 15 min si hay HF crítico
+        # Si alguna posición está en crítico (HF < 1,15), la misma ejecución
+        # vuelve a comprobar 3 veces más, cada 15 min (sin depender del
+        # programador de GitHub). Coste: ~46 min solo en las horas en crítico.
+        if: success()
+        env:
+          HELIUS_API_KEY:   ${{ secrets.HELIUS_API_KEY }}
+          TELEGRAM_TOKEN:   ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TZ: Europe/Madrid
+          PYTHONUTF8: "1"
+          ORCA_DISABLED: "1"
+        run: |
+          for i in 1 2 3; do
+            if [ "$(cat vigilancia.flag 2>/dev/null)" != "1" ]; then
+              echo "Sin HF crítico"; break
+            fi
+            echo "HF crítico: nueva comprobación en 15 min ($i/3)"
+            sleep 840
+            python -u portfolio_monitor.py
+          done
 
       - name: Enviar dashboard a Telegram (ejecución manual)
         if: success() && github.event_name == 'workflow_dispatch' && inputs.enviar_dashboard
