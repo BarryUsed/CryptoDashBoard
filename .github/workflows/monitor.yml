@@ -69,6 +69,9 @@ jobs:
           TELEGRAM_TOKEN:   ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          if [ -f dashboard_enviado.flag ]; then
+            echo "El resumen diario ya adjuntó el dashboard: no se reenvía"; exit 0
+          fi
           curl -sS -f -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendDocument" \
             -F chat_id="${TELEGRAM_CHAT_ID}" \
             -F caption="Dashboard $(TZ=Europe/Madrid date '+%Y-%m-%d %H:%M')" \
