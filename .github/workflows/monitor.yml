@@ -60,8 +60,11 @@ jobs:
             python -u portfolio_monitor.py
           done
 
-      - name: Enviar dashboard a Telegram (ejecución manual)
-        if: success() && github.event_name == 'workflow_dispatch' && inputs.enviar_dashboard
+      - name: Enviar dashboard a Telegram (cada hora)
+        # HASTA NUEVA ORDEN: el HTML se envía en todas las ejecuciones (también
+        # las horarias de cron-job.org). Para volver a enviarlo solo a mano,
+        # añadir de nuevo "&& inputs.enviar_dashboard" al final de esta condición.
+        if: success() && github.event_name == 'workflow_dispatch'
         env:
           TELEGRAM_TOKEN:   ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
