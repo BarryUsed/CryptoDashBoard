@@ -953,17 +953,17 @@
     },
     {
       "date": "2026-12-04",
-      "total": 44983.893003721154,
+      "total": 43145.21381169566,
       "orca": 0,
-      "loopings": 44717.16573678954,
-      "kamino": 6085.07,
-      "jup": 11761.65,
-      "aave": 26870.44,
-      "wallet": 266.73,
-      "ltv": 65.6,
-      "hf_min": 1.175,
-      "apy": -5.44,
-      "sol_px": 64.42
+      "loopings": 42881.983658337034,
+      "kamino": 5807.61,
+      "jup": 11136.96,
+      "aave": 25937.42,
+      "wallet": 263.23,
+      "ltv": 66.53,
+      "hf_min": 1.152,
+      "apy": -5.73,
+      "sol_px": 63.43
     }
   ],
   "last_notified_hf": {
@@ -987,7 +987,7 @@
       "entry_bor_usd": 10072.01,
       "entry_net_usd": 8112.39,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 256.11836685633654,
+      "last_dep_amt": 256.118775926949,
       "dep_events": [
         {
           "date": "2025-09-22",
@@ -1549,8 +1549,8 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          10398.871412615035,
-          0.9997604
+          10398.903525599966,
+          0.9997689
         ]
       },
       "last_update": "2026-12-04",
@@ -1673,8 +1673,8 @@
       "position_account": "Du7o5SuAkYiAUFfRFNDdbGKsej1gpBFQ4XvEZRnB6R2e",
       "last_bor_amts": {
         "USDC": [
-          3527.01213,
-          0.9992147839567926
+          3527.021552,
+          0.9991334681467101
         ]
       },
       "last_update": "2026-12-04",
@@ -1687,7 +1687,7 @@
       "entry_bor_usd": 4168.93,
       "entry_net_usd": 2986.74,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 93.303061266,
+      "last_dep_amt": 93.303244751,
       "dep_events": [
         {
           "date": "2025-10-05",
@@ -2009,8 +2009,8 @@
       "position_account": "CN6aX8adaWkCFgX8UTMVB9TXg1ih3hVkM9kU4x485MBJ",
       "last_bor_amts": {
         "USDC": [
-          4292.06673,
-          0.9992147839567926
+          4292.078197,
+          0.9991334681467101
         ]
       },
       "last_update": "2026-12-04",
@@ -2023,7 +2023,7 @@
       "entry_bor_usd": 8929.62,
       "entry_net_usd": 6292.41,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 207.017452518,
+      "last_dep_amt": 207.017859627,
       "dep_events": [
         {
           "date": "2025-09-28",
@@ -2295,8 +2295,8 @@
       "position_account": "83a1zqkDxW1NdrS5Ux4wv4QNvS4ymfJdJLijFfBr4UMK",
       "last_bor_amts": {
         "USDC": [
-          9193.383498,
-          0.9992147839567926
+          9193.408058,
+          0.9991334681467101
         ]
       },
       "last_update": "2026-12-04",
@@ -2309,7 +2309,7 @@
       "entry_bor_usd": 3030.96695145,
       "entry_net_usd": 1859.59936153,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 58.243844028,
+      "last_dep_amt": 58.243958504,
       "dep_events": [
         {
           "date": "2025-10-05",
@@ -2500,7 +2500,7 @@
       "last_bor_amts": {
         "cbBTC": [
           0.03919891,
-          50515.27601863528
+          49486.19411876749
         ]
       },
       "last_update": "2026-12-04",
@@ -2727,8 +2727,8 @@
       "position_account": "9onwRwjGdLyfH7JiFFLu6srZzFtTPh9NsvKqAnH5RnYB",
       "last_bor_amts": {
         "USDC": [
-          9572.416545,
-          0.9992147839567926
+          9572.442103,
+          0.9991334681467101
         ]
       },
       "last_update": "2026-12-04",
@@ -2801,7 +2801,7 @@
         },
         "WETH": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 5.282973751448096,
+          "last_dep_amt": 5.282976393767218,
           "dep_events": [
             {
               "date": "2025-09-13",
@@ -2905,7 +2905,7 @@
         },
         "ARB": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 83.34850735471647,
+          "last_dep_amt": 83.34851086107547,
           "dep_events": [
             {
               "date": "2026-05-27",
@@ -2923,7 +2923,7 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          12507.656945,
+          12507.686797,
           0.99980717
         ]
       },
@@ -2937,7 +2937,7 @@
       "tokens": {
         "WETH": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 13.799106610283113,
+          "last_dep_amt": 13.79911723426771,
           "dep_events": [
             {
               "date": "2025-10-05",
@@ -3149,7 +3149,7 @@
         },
         "USDC": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 169.006042,
+          "last_dep_amt": 169.006431,
           "dep_events": [
             {
               "date": "2026-05-27",
@@ -3331,7 +3331,7 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          33834.965473,
+          33835.060699,
           0.99974337
         ]
       },
@@ -3339,10 +3339,6 @@
     }
   },
   "alert_log": [
-    {
-      "ts": "2026-12-03 15:07:27 UTC+1",
-      "msg": "\u2705 Colch\u00f3n de Jup Lend cbBTC/USDC recuperado: 15.5% (sobre el 15%)."
-    },
     {
       "ts": "2026-12-03 15:07:28 UTC+1",
       "msg": "\u2705 Colch\u00f3n de Jup Lend SOL/USDC recuperado: 18.2% (sobre el 15%)."
@@ -3418,6 +3414,10 @@
     {
       "ts": "2026-12-04 18:07:23 UTC+1",
       "msg": "\ud83e\ude82 Jup Lend cbBTC/USDC colch\u00f3n 14.9% \u2014 repagar ~$1,132.72"
+    },
+    {
+      "ts": "2026-12-04 19:07:23 UTC+1",
+      "msg": "\ud83e\ude82 Jup Lend SOL/USDC colch\u00f3n 14.4% \u2014 repagar ~$529.48"
     }
   ],
   "last_daily_summary": "2026-06-04",
@@ -3445,14 +3445,14 @@
     "delev_aave_base": "OFF",
     "delev_vaE4WWZ6": "ON",
     "delev_SHhD3ZrD": "OFF",
-    "delev_2Y1V4mnW": "OFF",
+    "delev_2Y1V4mnW": "ON",
     "delev_HutJLKP1": "OFF",
     "delev_GZd2pWzq": "OFF",
     "delev_AQcWKQsL": "OFF"
   },
   "portfolio_alert_ts": {
     "drawdown": "2026-06-11T15:00:33.296316+00:00",
-    "delev_2Y1V4mnW": "2026-12-03T13:07:24.503355+00:00",
+    "delev_2Y1V4mnW": "2026-12-04T18:07:23.993113+00:00",
     "delev_vaE4WWZ6": "2026-12-04T17:07:23.682436+00:00"
   },
   "last_summary_date": "2026-12-04",
