@@ -10,5 +10,6 @@ from pm_render_dashboard import (make_dashboard,              # noqa
                                  check_target_alerts,
                                  check_portfolio_alerts,
                                  send_daily_summary,
+                                 build_alert_header,
                                  portfolio_risk_metrics,
                                  compute_portfolio_apy)

@@ -701,6 +701,92 @@ def _vs_note(vs_date, days):
         return ""
     return " (vs %s/%s)" % (vs_date[8:10], vs_date[5:7])
 
+def build_alert_header(grand_total, history, kamino_data, jup_lend,
+                       aave_arb, aave_base, prices):
+    """Bloque con el que empieza SIEMPRE cualquier mensaje de Telegram:
+    total (24h / 7d), precios y health factors de todas las posiciones."""
+    d24h, p24h, _v24 = _hist_delta_ex(history, 1, grand_total)
+    d7d,  p7d,  _v7  = _hist_delta_ex(history, 7, grand_total)
+
+    def _signed(v, pct):
+        if v is None:
+            return "n/d"
+        sign     = "+" if v >= 0 else ""
+        pct_sign = "+" if v >= 0 else "-"
+        return "%s%s (%s%.1f%%)" % (sign, fmt_usd(v), pct_sign, abs(pct or 0))
+
+    if True:
+        # ── Precios de tokens relevantes ─────────────────────────────────────────
+        # Lista fija siempre visible + tokens extra de posiciones activas
+        _FIXED_PRICES = [
+            ("BTC",  "bitcoin"),
+            ("ETH",  "ethereum"),
+            ("SOL",  "solana"),
+            ("ARB",  "arbitrum"),
+            ("ORCA", "orca"),
+            ("JLP",  "jupiter-perpetuals-liquidity-provider-token"),
+        ]
+        _seen_syms = {}  # display_name -> price  (orden: fijos primero)
+        for _label, _cg_id in _FIXED_PRICES:
+            px = (prices or {}).get(_cg_id, 0.0)
+            if px > 0:
+                _seen_syms[_label] = px
+
+        # Añadir tokens extra de posiciones que no estén ya cubiertos
+        _DISPLAY = {"wSOL": "SOL", "mSOL": "SOL", "stSOL": "SOL", "jitoSOL": "SOL",
+                    "bSOL": "SOL", "cbBTC": "BTC", "WBTC": "BTC", "WETH": "ETH",
+                    "cbETH": "ETH", "rETH": "ETH", "wstETH": "ETH"}
+        all_pos_tokens = []
+        for k in list(kamino_data or []) + list(jup_lend or []):
+            all_pos_tokens += (k.get("dep_tokens") or []) + (k.get("bor_tokens") or [])
+        for aave in [aave_arb, aave_base]:
+            if aave:
+                all_pos_tokens += (aave.get("dep_tokens") or []) + (aave.get("bor_tokens") or [])
+        for t in all_pos_tokens:
+            sym = t.get("sym", "")
+            if not sym or sym in STABLES:
+                continue
+            label = _DISPLAY.get(sym, sym)
+            if label not in _seen_syms:
+                px = cg_price(sym, prices or {})
+                if px > 0:
+                    _seen_syms[label] = px
+
+        price_lines = []
+        for label, px in _seen_syms.items():
+            price_lines.append("  %s: %s" % (label, fmt_usd(px)))
+
+
+    all_hf = []
+    _kam_ids = set(id(k) for k in (kamino_data or []))
+    for k in list(kamino_data or []) + list(jup_lend or []):
+        hf = k.get("health_factor")
+        if hf is not None:
+            deps = [t["sym"] for t in (k.get("dep_tokens") or []) if t.get("sym")]
+            bors = [t["sym"] for t in (k.get("bor_tokens") or []) if t.get("sym")]
+            proto = "Kamino" if id(k) in _kam_ids else "Jup Lend"
+            all_hf.append((hf, proto + (" %s/%s" % (deps[0], bors[0]) if (deps and bors) else "")))
+    for ch, aave in [("Arb", aave_arb), ("Base", aave_base)]:
+        if aave and aave.get("health_factor") is not None:
+            all_hf.append((aave["health_factor"], "AAVE %s" % ch))
+    all_hf.sort()
+
+    out = [
+        "\U0001f4b0 Total: <b>%s</b>" % fmt_usd(grand_total),
+        "└ 24h: %s%s" % (_signed(d24h, p24h), _vs_note(_v24, 1)),
+        "└ 7d: %s%s" % (_signed(d7d, p7d), _vs_note(_v7, 7)),
+    ]
+    if _seen_syms:
+        out += ["", "\U0001f7e2 Precios:"]
+        out += ["%s: %s" % (lbl, fmt_usd(px)) for lbl, px in _seen_syms.items()]
+    if all_hf:
+        out += ["", "❤️ Health Factors:"]
+        for hf, lbl in all_hf:
+            icon = "\U0001f6a8" if hf < HEALTH_FACTOR_ALERT else ("⚠️" if hf < HEALTH_FACTOR_WARNING else "✅")
+            out.append("%s %s: %.3f" % (icon, lbl, hf))
+    return "\n".join(out)
+
+
 def send_daily_summary(pstate, grand_total, history, kamino_data, jup_lend,
                        aave_arb, aave_base, prices, orca_data=None, fetch_errors=None,
                        rewards=None):
@@ -871,66 +957,18 @@ def send_daily_summary(pstate, grand_total, history, kamino_data, jup_lend,
             lp_section.append("\U0001f3ca <b>LPs Orca</b>  %s" % fmt_usd(lp_total))
             lp_section.extend(pos_lines)
 
-    # ── Precios de tokens relevantes ─────────────────────────────────────────
-    # Lista fija siempre visible + tokens extra de posiciones activas
-    _FIXED_PRICES = [
-        ("BTC",  "bitcoin"),
-        ("ETH",  "ethereum"),
-        ("SOL",  "solana"),
-        ("ARB",  "arbitrum"),
-        ("ORCA", "orca"),
-        ("JLP",  "jupiter-perpetuals-liquidity-provider-token"),
-    ]
-    _seen_syms = {}  # display_name -> price  (orden: fijos primero)
-    for _label, _cg_id in _FIXED_PRICES:
-        px = (prices or {}).get(_cg_id, 0.0)
-        if px > 0:
-            _seen_syms[_label] = px
-
-    # Añadir tokens extra de posiciones que no estén ya cubiertos
-    _DISPLAY = {"wSOL": "SOL", "mSOL": "SOL", "stSOL": "SOL", "jitoSOL": "SOL",
-                "bSOL": "SOL", "cbBTC": "BTC", "WBTC": "BTC", "WETH": "ETH",
-                "cbETH": "ETH", "rETH": "ETH", "wstETH": "ETH"}
-    all_pos_tokens = []
-    for k in list(kamino_data or []) + list(jup_lend or []):
-        all_pos_tokens += (k.get("dep_tokens") or []) + (k.get("bor_tokens") or [])
-    for aave in [aave_arb, aave_base]:
-        if aave:
-            all_pos_tokens += (aave.get("dep_tokens") or []) + (aave.get("bor_tokens") or [])
-    for t in all_pos_tokens:
-        sym = t.get("sym", "")
-        if not sym or sym in STABLES:
-            continue
-        label = _DISPLAY.get(sym, sym)
-        if label not in _seen_syms:
-            px = cg_price(sym, prices or {})
-            if px > 0:
-                _seen_syms[label] = px
-
-    price_lines = []
-    for label, px in _seen_syms.items():
-        price_lines.append("  %s: %s" % (label, fmt_usd(px)))
-
     # Construir mensaje
     # send_telegram usa parse_mode=HTML: negritas con <b>, no con *asteriscos*
+    # Cabecera común a todos los mensajes (total, precios, health factors)
     lines = [
+        build_alert_header(grand_total, history, kamino_data, jup_lend,
+                           aave_arb, aave_base, prices),
+        "",
         "\U0001f4ca <b>Resumen diario Portfolio DeFi</b>",
         "",
-        "\U0001f4b0 Total: <b>%s</b>" % fmt_usd(grand_total),
-        "  └ 24h: %s%s" % (_signed(d24h, p24h if p24h else 0), _vs_note(_v24, 1)),
-        "  └  7d: %s%s" % (_signed(d7d,  p7d  if p7d  else 0), _vs_note(_v7, 7)),
-        "",
     ]
-    if price_lines:
-        lines.append("\U0001f7e2 Precios:")
-        lines.extend(price_lines)
-        lines.append("")
     if lp_section:
         lines.extend(lp_section)
-        lines.append("")
-    if all_hf:
-        lines.append("❤️ Health Factors:")
-        lines.extend(hf_lines)
         lines.append("")
     if near_target:
         lines.append("\U0001f3c6 Cerca del objetivo (+75%):")
@@ -1010,7 +1048,7 @@ def send_daily_summary(pstate, grand_total, history, kamino_data, jup_lend,
     lines.append("\U0001f550 %s" % now_utc())
 
     msg = "\n".join(lines)
-    return send_telegram(msg)
+    return send_telegram(msg, header=False)   # ya empieza con la cabecera
 
 
 # ── Feature 8: P&L delta helpers ─────────────────────────────────────────────
