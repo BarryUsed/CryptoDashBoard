@@ -1555,7 +1555,7 @@
       },
       "last_update": "2026-12-04",
       "capital_usd_onchain": 29277.55,
-      "capital_source": "auditor\u00eda independiente 2026-10-31 (flujos de la wallet, sin rent)"
+      "capital_source": "auditoría independiente 2026-10-31 (flujos de la wallet, sin rent)"
     },
     "SHhD3ZrDH6z416f1sZUUonAu2HudwJ4xBn6CqYeUvZv": {
       "first_seen": "2026-05-25",
@@ -1679,7 +1679,7 @@
       },
       "last_update": "2026-12-04",
       "capital_usd_onchain": 3784.06,
-      "capital_source": "auditor\u00eda independiente 2026-10-31 (flujos de la wallet, sin rent)"
+      "capital_source": "auditoría independiente 2026-10-31 (flujos de la wallet, sin rent)"
     },
     "2Y1V4mnWq15emgCpzQANatYJB3LiTbjty22LZaozgABS": {
       "first_seen": "2026-05-25",
@@ -1819,7 +1819,7 @@
           "capital_usd": 0.0,
           "src": "onchain_20261031",
           "estimated": true,
-          "note": "Liquidaci\u00f3n inferida: colateral y deuda bajaron sin operaci\u00f3n propia (Jupiter Lend no deja tx en la posici\u00f3n). Cantidad estimada \u00b11 SOL."
+          "note": "Liquidación inferida: colateral y deuda bajaron sin operación propia (Jupiter Lend no deja tx en la posición). Cantidad estimada ±1 SOL."
         },
         {
           "date": "2026-02-06",
@@ -2015,7 +2015,7 @@
       },
       "last_update": "2026-12-04",
       "capital_usd_onchain": 9028.71,
-      "capital_source": "auditor\u00eda independiente 2026-10-31 (flujos de la wallet, sin rent)"
+      "capital_source": "auditoría independiente 2026-10-31 (flujos de la wallet, sin rent)"
     },
     "HutJLKP1BFzs7RgeMGVPbHrghM1tfpB4aCZoQ6LVx3DW": {
       "first_seen": "2026-05-25",
@@ -2235,7 +2235,7 @@
           "capital_usd": 0.0,
           "src": "onchain_20261031",
           "estimated": true,
-          "note": "Liquidaci\u00f3n inferida: colateral y deuda bajaron sin operaci\u00f3n propia (Jupiter Lend no deja tx en la posici\u00f3n). Cantidad estimada \u00b11 SOL."
+          "note": "Liquidación inferida: colateral y deuda bajaron sin operación propia (Jupiter Lend no deja tx en la posición). Cantidad estimada ±1 SOL."
         },
         {
           "date": "2026-02-06",
@@ -2301,7 +2301,7 @@
       },
       "last_update": "2026-12-04",
       "capital_usd_onchain": 21231.57,
-      "capital_source": "auditor\u00eda independiente 2026-10-31 (flujos de la wallet, sin rent)"
+      "capital_source": "auditoría independiente 2026-10-31 (flujos de la wallet, sin rent)"
     },
     "AQcWKQsLqemrrLmi5kahvnGNfXWxZBBHqJ6rSEo5uV7s": {
       "first_seen": "2026-05-25",
@@ -2505,7 +2505,7 @@
       },
       "last_update": "2026-12-04",
       "capital_usd_onchain": 5997.37,
-      "capital_source": "auditor\u00eda independiente 2026-10-31 (flujos de la wallet, sin rent)"
+      "capital_source": "auditoría independiente 2026-10-31 (flujos de la wallet, sin rent)"
     },
     "vaE4WWZ6Fx3ft7U4Rk1dF1oMBZfjByCv331rfumUZeD": {
       "first_seen": "2026-05-25",
@@ -2725,7 +2725,7 @@
       },
       "last_update": "2026-12-04",
       "capital_usd_onchain": 12301.13,
-      "capital_source": "auditor\u00eda independiente 2026-10-31 (flujos de la wallet, sin rent)"
+      "capital_source": "auditoría independiente 2026-10-31 (flujos de la wallet, sin rent)"
     }
   },
   "aave_entries": {
@@ -3333,83 +3333,83 @@
   "alert_log": [
     {
       "ts": "2026-12-03 11:07:27 UTC+1",
-      "msg": "\u2705 Colch\u00f3n de Jup Lend cbBTC/USDC recuperado: 16.7% (sobre el 15%)."
+      "msg": "✅ Colchón de Jup Lend cbBTC/USDC recuperado: 16.7% (sobre el 15%)."
     },
     {
       "ts": "2026-12-03 13:07:25 UTC+1",
-      "msg": "\ud83e\ude82 Jup Lend cbBTC/USDC colch\u00f3n 14.3% \u2014 repagar ~$1,193.50"
+      "msg": "🪂 Jup Lend cbBTC/USDC colchón 14.3% — repagar ~$1,193.50"
     },
     {
       "ts": "2026-12-03 14:07:24 UTC+1",
-      "msg": "\ud83e\ude82 Jup Lend SOL/USDC colch\u00f3n 14.9% \u2014 repagar ~$506.97"
+      "msg": "🪂 Jup Lend SOL/USDC colchón 14.9% — repagar ~$506.97"
     },
     {
       "ts": "2026-12-03 15:07:27 UTC+1",
-      "msg": "\u2705 Colch\u00f3n de Jup Lend cbBTC/USDC recuperado: 15.5% (sobre el 15%)."
+      "msg": "✅ Colchón de Jup Lend cbBTC/USDC recuperado: 15.5% (sobre el 15%)."
     },
     {
       "ts": "2026-12-03 15:07:28 UTC+1",
-      "msg": "\u2705 Colch\u00f3n de Jup Lend SOL/USDC recuperado: 18.2% (sobre el 15%)."
+      "msg": "✅ Colchón de Jup Lend SOL/USDC recuperado: 18.2% (sobre el 15%)."
     },
     {
       "ts": "2026-12-03 16:07:26 UTC+1",
-      "msg": "\ud83e\ude82 Jup Lend cbBTC/USDC colch\u00f3n 14.7% \u2014 repagar ~$1,156.18"
+      "msg": "🪂 Jup Lend cbBTC/USDC colchón 14.7% — repagar ~$1,156.18"
     },
     {
       "ts": "2026-12-03 17:07:24 UTC+1",
-      "msg": "\u2705 Colch\u00f3n de Jup Lend cbBTC/USDC recuperado: 18.0% (sobre el 15%)."
+      "msg": "✅ Colchón de Jup Lend cbBTC/USDC recuperado: 18.0% (sobre el 15%)."
     },
     {
       "ts": "2026-12-03 19:07:26 UTC+1",
-      "msg": "\ud83e\ude82 Jup Lend cbBTC/USDC colch\u00f3n 14.9% \u2014 repagar ~$1,137.53"
+      "msg": "🪂 Jup Lend cbBTC/USDC colchón 14.9% — repagar ~$1,137.53"
     },
     {
       "ts": "2026-12-03 21:07:37 UTC+1",
-      "msg": "\ud83d\udea8 Jup Lend (cbBTC/USDC) HF=1.140 CR\u00cdTICO"
+      "msg": "🚨 Jup Lend (cbBTC/USDC) HF=1.140 CRÍTICO"
     },
     {
       "ts": "2026-12-03 21:21:43 UTC+1",
-      "msg": "\u2705 Jup Lend (cbBTC/USDC) HF=1.172 fuera de cr\u00edtico"
+      "msg": "✅ Jup Lend (cbBTC/USDC) HF=1.172 fuera de crítico"
     },
     {
       "ts": "2026-12-03 23:07:27 UTC+1",
-      "msg": "\u2705 Colch\u00f3n de Jup Lend cbBTC/USDC recuperado: 16.4% (sobre el 15%)."
+      "msg": "✅ Colchón de Jup Lend cbBTC/USDC recuperado: 16.4% (sobre el 15%)."
     },
     {
       "ts": "2026-12-04 03:07:24 UTC+1",
-      "msg": "\ud83e\ude82 Jup Lend cbBTC/USDC colch\u00f3n 14.6% \u2014 repagar ~$1,160.61"
+      "msg": "🪂 Jup Lend cbBTC/USDC colchón 14.6% — repagar ~$1,160.61"
     },
     {
       "ts": "2026-12-04 06:07:28 UTC+1",
-      "msg": "\ud83d\udea8 Jup Lend (cbBTC/USDC) HF=1.148 CR\u00cdTICO"
+      "msg": "🚨 Jup Lend (cbBTC/USDC) HF=1.148 CRÍTICO"
     },
     {
       "ts": "2026-12-04 06:21:33 UTC+1",
-      "msg": "\u2705 Jup Lend (cbBTC/USDC) HF=1.155 fuera de cr\u00edtico"
+      "msg": "✅ Jup Lend (cbBTC/USDC) HF=1.155 fuera de crítico"
     },
     {
       "ts": "2026-12-04 08:07:28 UTC+1",
-      "msg": "\ud83d\udea8 Jup Lend (cbBTC/USDC) HF=1.143 CR\u00cdTICO"
+      "msg": "🚨 Jup Lend (cbBTC/USDC) HF=1.143 CRÍTICO"
     },
     {
       "ts": "2026-12-04 08:21:35 UTC+1",
-      "msg": "\ud83d\udea8 Jup Lend (cbBTC/USDC) HF=1.140 CR\u00cdTICO"
+      "msg": "🚨 Jup Lend (cbBTC/USDC) HF=1.140 CRÍTICO"
     },
     {
       "ts": "2026-12-04 08:35:41 UTC+1",
-      "msg": "\ud83d\udea8 Jup Lend (cbBTC/USDC) HF=1.149 CR\u00cdTICO"
+      "msg": "🚨 Jup Lend (cbBTC/USDC) HF=1.149 CRÍTICO"
     },
     {
       "ts": "2026-12-04 08:49:47 UTC+1",
-      "msg": "\ud83d\udea8 Jup Lend (cbBTC/USDC) HF=1.138 CR\u00cdTICO"
+      "msg": "🚨 Jup Lend (cbBTC/USDC) HF=1.138 CRÍTICO"
     },
     {
       "ts": "2026-12-04 09:35:20 UTC+1",
-      "msg": "\u2705 Jup Lend (cbBTC/USDC) HF=1.153 fuera de cr\u00edtico"
+      "msg": "✅ Jup Lend (cbBTC/USDC) HF=1.153 fuera de crítico"
     },
     {
       "ts": "2026-12-04 09:35:20 UTC+1",
-      "msg": "\ud83e\ude82 Jup Lend cbBTC/USDC colch\u00f3n 13.2% \u2014 repagar ~$1,296.50"
+      "msg": "🪂 Jup Lend cbBTC/USDC colchón 13.2% — repagar ~$1,296.50"
     }
   ],
   "last_daily_summary": "2026-06-04",
@@ -3435,7 +3435,7 @@
     "delev_jup_lend_sol_cbbtc": "OFF",
     "delev_aave_arb": "OFF",
     "delev_aave_base": "OFF",
-    "delev_vaE4WWZ6": "ON",
+    "delev_vaE4WWZ6": "OFF",
     "delev_SHhD3ZrD": "OFF",
     "delev_2Y1V4mnW": "OFF",
     "delev_HutJLKP1": "OFF",
@@ -3444,7 +3444,6 @@
   },
   "portfolio_alert_ts": {
     "drawdown": "2026-06-11T15:00:33.296316+00:00",
-    "delev_vaE4WWZ6": "2026-12-04T08:35:20.261348+00:00",
     "delev_2Y1V4mnW": "2026-12-03T13:07:24.503355+00:00"
   },
   "last_summary_date": "2026-12-04",
