@@ -12,7 +12,8 @@ for _stream in (sys.stdout, sys.stderr):
             pass
 
 from pm_config import *
-from pm_utils  import (send_telegram, send_telegram_document, fetch_prices, fetch_wallet_tokens, fetch_evm_wallet_tokens,
+from pm_utils  import (send_telegram, send_telegram_document, defer_telegram,
+                       set_alert_header, flush_telegram, fetch_prices, fetch_wallet_tokens, fetch_evm_wallet_tokens,
                        now_utc, fmt_usd, fmt_amount, cg_price)
 from pm_fetch  import (load_orca_data, fetch_merkl_rewards, fetch_aave, fetch_aave_multi,
                        fetch_kamino, fetch_jupiter,
@@ -22,7 +23,7 @@ from pm_fetch  import (load_orca_data, fetch_merkl_rewards, fetch_aave, fetch_aa
 from pm_state  import load_portfolio_state, save_portfolio_state, update_history
 from pm_render import (make_dashboard, check_kamino_alerts, check_aave_alerts,
                        check_target_alerts, check_portfolio_alerts, hf_str,
-                       send_daily_summary, portfolio_risk_metrics,
+                       send_daily_summary, portfolio_risk_metrics, build_alert_header,
                        compute_portfolio_apy)
 
 # ── Lock de instancia única ───────────────────────────────────────────────────
@@ -65,6 +66,8 @@ def main():
 
     pstate = load_portfolio_state()
     apply_entry_overrides(pstate)
+    # Los avisos que salgan antes de tener la cabecera se retienen hasta entonces
+    defer_telegram(True)
 
     fetch_errors = {}  # protocol -> error message
 
@@ -259,6 +262,23 @@ def main():
           "sol_px": round(_sol, 2) if _sol else None,
       })
 
+    # Cabecera de todos los mensajes de Telegram (total, precios, HF)
+    try:
+        _hdr = build_alert_header(grand_total, pstate.get("history", []), kamino_data,
+                                  jup_lend, aave_arb, aave_base, prices)
+    except Exception as _e:
+        print("  ! Cabecera de alertas: %s" % _e)
+        _hdr = ""
+    set_alert_header(_hdr)
+    flush_telegram()
+    # Pie del HTML enviado cada hora (caption de Telegram: máx. 1024 caracteres)
+    try:
+        _cap = _hdr if len(_hdr) <= 1000 else _hdr.split("\n\n")[0]
+        with open(os.path.join(BASE_DIR, "alert_header.txt"), "w", encoding="utf-8") as _fh:
+            _fh.write(_cap)
+    except OSError:
+        pass
+
     # Dashboard después de update_history: la gráfica incluye ya el punto de hoy
     html = make_dashboard(prices, orca_data, kamino_data, jup_lend, jup_data,
                           aave_arb, aave_base, pstate, wallet_tokens,
@@ -342,4 +362,5 @@ if __name__ == "__main__":
         try:
             main()
         finally:
+            flush_telegram()      # nunca perder un aviso retenido, aunque falle algo
             _release_lock()

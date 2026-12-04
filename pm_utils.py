@@ -69,8 +69,40 @@ def send_telegram_document(path: str, caption: str = "") -> bool:
         print("  ! Telegram documento: %s" % e)
         return False
 
-def send_telegram(text: str) -> bool:
-    """Devuelve True si Telegram aceptó el mensaje."""
+# ── Cabecera común de los mensajes ───────────────────────────────────────────
+# Todo mensaje enviado con send_telegram() empieza con la cabecera (total,
+# precios y health factors). Los avisos que se generan antes de conocerla
+# (p.ej. una liquidación detectada al leer los datos) se guardan y se envían
+# en cuanto está lista (flush_telegram).
+_ALERT_HEADER = ""
+_DEFER        = False
+_QUEUE        = []
+
+def defer_telegram(on: bool = True):
+    global _DEFER
+    _DEFER = on
+
+def set_alert_header(text: str):
+    global _ALERT_HEADER
+    _ALERT_HEADER = text or ""
+
+def flush_telegram():
+    """Envía (con cabecera) los mensajes retenidos y deja de retener."""
+    global _DEFER
+    _DEFER = False
+    while _QUEUE:
+        send_telegram(_QUEUE.pop(0))
+
+def send_telegram(text: str, header: bool = True) -> bool:
+    """Devuelve True si Telegram aceptó el mensaje (o si quedó retenido
+    hasta tener la cabecera)."""
+    if header and _DEFER:
+        _QUEUE.append(text)
+        return True
+    if header and _ALERT_HEADER:
+        text = _ALERT_HEADER + "\n\n" + "\u2500" * 12 + "\n" + text
+        if len(text) > 4096:                     # límite de Telegram
+            text = text[:4090] + "\u2026"
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID: return False
     try:
         url = API_TELEGRAM_SEND % TELEGRAM_TOKEN
