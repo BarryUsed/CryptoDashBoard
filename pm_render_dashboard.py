@@ -2319,7 +2319,8 @@ def check_portfolio_alerts(pstate, history, grand_total, ltv_pct=None, apy=None,
             return (now - last).total_seconds() >= cooldown_h * 3600
         if active:
             if _cooldown_passed():
-                send_telegram(msg_on)
+                if not send_telegram(msg_on):
+                    return            # no entregado: se reintenta en la próxima ejecución
                 _log_alert(pstate, log_on)
                 st_ts[key] = now.isoformat()
             st_state[key] = "ON"
@@ -2378,7 +2379,7 @@ def check_portfolio_alerts(pstate, history, grand_total, ltv_pct=None, apy=None,
         key = "delev_%s" % (b.get("pk") or b["label"].lower().replace(" ", "_").replace("/", "_"))
         _fire(
             key, b["triggered"],
-            "\U0001fa82 Desapalancar %s: colchón %.1f%% < %.0f%%. Repagar ~%s "
+            "\U0001fa82 Desapalancar %s: colchón %.1f%% &lt; %.0f%%. Repagar ~%s "
             "para devolverlo al %.0f%% (o añadir ~%s de colateral)."
             % (b["label"], b["buffer_pct"], DELEVERAGE_BUFFER_MIN,
                fmt_usd(b["repay_usd"]), DELEVERAGE_BUFFER_TARGET,

@@ -113,6 +113,24 @@ def send_telegram(text: str, header: bool = True) -> bool:
             url, data=body, headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=10) as r: r.read()
         return True
+    except urllib.error.HTTPError as e:
+        # 400 = Telegram no entiende el HTML (p.ej. un "<" suelto): se reenvía
+        # como texto plano para que el aviso no se pierda nunca.
+        if e.code == 400:
+            try:
+                import re as _re, html as _html
+                plain = _html.unescape(_re.sub(r"</?b>", "", text))
+                body = json.dumps({"chat_id": TELEGRAM_CHAT_ID, "text": plain}).encode()
+                req = urllib.request.Request(
+                    url, data=body, headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=10) as r: r.read()
+                print("  ! Telegram: HTML no válido, enviado como texto plano")
+                return True
+            except Exception as e2:
+                print("  ! Telegram error (texto plano): %s" % e2)
+                return False
+        print("  ! Telegram error: %s" % e)
+        return False
     except Exception as e:
         print("  ! Telegram error: %s" % e)
         return False
