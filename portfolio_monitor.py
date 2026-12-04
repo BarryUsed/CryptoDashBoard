@@ -270,14 +270,6 @@ def main():
         print("  ! Cabecera de alertas: %s" % _e)
         _hdr = ""
     set_alert_header(_hdr)
-    flush_telegram()
-    # Pie del HTML enviado cada hora (caption de Telegram: máx. 1024 caracteres)
-    try:
-        _cap = _hdr if len(_hdr) <= 1000 else _hdr.split("\n\n")[0]
-        with open(os.path.join(BASE_DIR, "alert_header.txt"), "w", encoding="utf-8") as _fh:
-            _fh.write(_cap)
-    except OSError:
-        pass
 
     # Dashboard después de update_history: la gráfica incluye ya el punto de hoy
     html = make_dashboard(prices, orca_data, kamino_data, jup_lend, jup_data,
@@ -321,6 +313,7 @@ def main():
                           "Vuelvo a comprobar cada hora." % (("%.3f" % _hf_min) if _hf_min else "\u2014"))
     pstate["vigilancia"] = _crit
 
+    _send_doc = None
     # -- Resumen del portfolio (1×/día si SUMMARY_ONCE_PER_DAY) ----------------
     if not ALERTS_PAUSED and ALERT_SUMMARY:
         _now_local = now_utc()                 # str "YYYY-MM-DD HH:MM:SS UTC+N"
@@ -345,14 +338,18 @@ def main():
                                          fetch_errors=fetch_errors, rewards=jup_rewards)
                 if _ok:
                     pstate["last_summary_date"] = _today_str
-                    # El dashboard completo, adjunto para abrirlo desde el móvil
-                    if send_telegram_document(DASHBOARD_FILE,
-                                              "Dashboard %s" % _now_local[:16]):
-                        # Aviso al workflow: el HTML ya se envió en este ciclo (evita duplicarlo)
-                        with open("dashboard_enviado.flag", "w") as _f:
-                            _f.write("1")
+                    _send_doc = "Dashboard %s" % _now_local[:16]
                 else:
                     print("  ! Resumen diario no entregado — se reintentará en el próximo ciclo")
+
+    # Un único mensaje por ejecución: cabecera + avisos (+ resumen diario)
+    flush_telegram()
+    if _send_doc:
+        # El dashboard completo, adjunto para abrirlo desde el móvil
+        if send_telegram_document(DASHBOARD_FILE, _send_doc):
+            # Aviso al workflow: el HTML ya se envió en este ciclo (evita duplicarlo)
+            with open("dashboard_enviado.flag", "w") as _f:
+                _f.write("1")
 
     save_portfolio_state(pstate)
 

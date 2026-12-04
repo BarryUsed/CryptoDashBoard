@@ -960,10 +960,8 @@ def send_daily_summary(pstate, grand_total, history, kamino_data, jup_lend,
     # Construir mensaje
     # send_telegram usa parse_mode=HTML: negritas con <b>, no con *asteriscos*
     # Cabecera común a todos los mensajes (total, precios, health factors)
+    # (la cabecera con total, precios y HF la pone el mensaje único de la ejecución)
     lines = [
-        build_alert_header(grand_total, history, kamino_data, jup_lend,
-                           aave_arb, aave_base, prices),
-        "",
         "\U0001f4ca <b>Resumen diario Portfolio DeFi</b>",
         "",
     ]
@@ -1048,7 +1046,7 @@ def send_daily_summary(pstate, grand_total, history, kamino_data, jup_lend,
     lines.append("\U0001f550 %s" % now_utc())
 
     msg = "\n".join(lines)
-    return send_telegram(msg, header=False)   # ya empieza con la cabecera
+    return send_telegram(msg)
 
 
 # ── Feature 8: P&L delta helpers ─────────────────────────────────────────────

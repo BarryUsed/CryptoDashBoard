@@ -74,8 +74,7 @@ jobs:
           fi
           curl -sS -f -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendDocument" \
             -F chat_id="${TELEGRAM_CHAT_ID}" \
-            --form-string parse_mode=HTML \
-            --form-string caption="$(cat alert_header.txt 2>/dev/null; echo; echo; TZ=Europe/Madrid date '+Dashboard %Y-%m-%d %H:%M')" \
+            --form-string caption="$(TZ=Europe/Madrid date '+Dashboard %Y-%m-%d %H:%M')" \
             -F document=@portfolio_dashboard.html > /dev/null && echo "Dashboard enviado"
 
       - name: Guardar estado en el repositorio
