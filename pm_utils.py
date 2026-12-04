@@ -69,14 +69,14 @@ def send_telegram_document(path: str, caption: str = "") -> bool:
         print("  ! Telegram documento: %s" % e)
         return False
 
-# ── Cabecera común de los mensajes ───────────────────────────────────────────
-# Todo mensaje enviado con send_telegram() empieza con la cabecera (total,
-# precios y health factors). Los avisos que se generan antes de conocerla
-# (p.ej. una liquidación detectada al leer los datos) se guardan y se envían
-# en cuanto está lista (flush_telegram).
+# ── Un único mensaje de Telegram por ejecución ───────────────────────────────
+# Durante la ejecución, send_telegram() no envía nada: guarda los avisos.
+# Al final, flush_telegram() manda UN solo mensaje: la cabecera (total,
+# precios y health factors) seguida de todos los avisos de esa ejecución.
 _ALERT_HEADER = ""
 _DEFER        = False
 _QUEUE        = []
+_FLUSHED      = False
 
 def defer_telegram(on: bool = True):
     global _DEFER
@@ -86,26 +86,45 @@ def set_alert_header(text: str):
     global _ALERT_HEADER
     _ALERT_HEADER = text or ""
 
-def flush_telegram():
-    """Envía (con cabecera) los mensajes retenidos y deja de retener."""
-    global _DEFER
+def flush_telegram() -> bool:
+    """Envía el mensaje único de la ejecución (cabecera + avisos). Solo una vez."""
+    global _DEFER, _FLUSHED
     _DEFER = False
-    while _QUEUE:
-        send_telegram(_QUEUE.pop(0))
+    if _FLUSHED:
+        return True
+    _FLUSHED = True
+    alerts = "\n\n".join(_QUEUE)
+    _QUEUE.clear()
+    if ALERTS_PAUSED or not (_ALERT_HEADER or alerts):
+        return True
+    if _ALERT_HEADER and alerts:
+        text = _ALERT_HEADER + "\n\n" + "\u2500" * 12 + "\n" + alerts
+    else:
+        text = _ALERT_HEADER or alerts
+    # Límite de Telegram (4096): se parte por líneas si hiciera falta
+    ok, chunk = True, ""
+    for line in text.split("\n"):
+        if len(chunk) + len(line) + 1 > 4000:
+            ok = _send_raw(chunk) and ok
+            chunk = ""
+        chunk += (("\n" if chunk else "") + line)
+    if chunk:
+        ok = _send_raw(chunk) and ok
+    return ok
 
 def send_telegram(text: str, header: bool = True) -> bool:
-    """Devuelve True si Telegram aceptó el mensaje (o si quedó retenido
-    hasta tener la cabecera)."""
-    if header and _DEFER:
+    """Guarda el aviso para el mensaje único de la ejecución (o lo envía
+    directamente si no se está agrupando, p.ej. en pruebas sueltas)."""
+    if _DEFER:
         _QUEUE.append(text)
         return True
-    if header and _ALERT_HEADER:
-        text = _ALERT_HEADER + "\n\n" + "\u2500" * 12 + "\n" + text
-        if len(text) > 4096:                     # límite de Telegram
-            text = text[:4090] + "\u2026"
+    return _send_raw(text)
+
+def _send_raw(text: str) -> bool:
+    """Devuelve True si Telegram aceptó el mensaje."""
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID: return False
+    url = API_TELEGRAM_SEND % TELEGRAM_TOKEN
     try:
-        url = API_TELEGRAM_SEND % TELEGRAM_TOKEN
         body = json.dumps({
             "chat_id": TELEGRAM_CHAT_ID, "text": text, "parse_mode": "HTML"
         }).encode()
