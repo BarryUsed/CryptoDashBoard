@@ -953,17 +953,17 @@
     },
     {
       "date": "2026-12-04",
-      "total": 47216.63837159255,
+      "total": 46383.45629845698,
       "orca": 0,
-      "loopings": 46942.958588353446,
-      "kamino": 6787.75,
-      "jup": 12542.34,
-      "aave": 27612.87,
-      "wallet": 273.68,
-      "ltv": 64.5,
-      "hf_min": 1.153,
-      "apy": -5.14,
-      "sol_px": 66.79
+      "loopings": 46111.3234995067,
+      "kamino": 6626.14,
+      "jup": 12638.48,
+      "aave": 26846.7,
+      "wallet": 272.13,
+      "ltv": 64.9,
+      "hf_min": 1.178,
+      "apy": -5.27,
+      "sol_px": 66.45
     }
   ],
   "last_notified_hf": {
@@ -987,7 +987,7 @@
       "entry_bor_usd": 10072.01,
       "entry_net_usd": 8112.39,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 256.1109459489453,
+      "last_dep_amt": 256.1112207127826,
       "dep_events": [
         {
           "date": "2025-09-22",
@@ -1549,13 +1549,13 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          10398.289386237784,
-          0.99961832
+          10398.31089953118,
+          0.99960684
         ]
       },
       "last_update": "2026-12-04",
       "capital_usd_onchain": 29277.55,
-      "capital_source": "auditoría independiente 2026-10-31 (flujos de la wallet, sin rent)"
+      "capital_source": "auditor\u00eda independiente 2026-10-31 (flujos de la wallet, sin rent)"
     },
     "SHhD3ZrDH6z416f1sZUUonAu2HudwJ4xBn6CqYeUvZv": {
       "first_seen": "2026-05-25",
@@ -1673,13 +1673,13 @@
       "position_account": "Du7o5SuAkYiAUFfRFNDdbGKsej1gpBFQ4XvEZRnB6R2e",
       "last_bor_amts": {
         "USDC": [
-          3526.842999,
-          0.9991316562585022
+          3526.849281,
+          0.9991074082770994
         ]
       },
       "last_update": "2026-12-04",
       "capital_usd_onchain": 3784.06,
-      "capital_source": "auditoría independiente 2026-10-31 (flujos de la wallet, sin rent)"
+      "capital_source": "auditor\u00eda independiente 2026-10-31 (flujos de la wallet, sin rent)"
     },
     "2Y1V4mnWq15emgCpzQANatYJB3LiTbjty22LZaozgABS": {
       "first_seen": "2026-05-25",
@@ -1687,7 +1687,7 @@
       "entry_bor_usd": 4168.93,
       "entry_net_usd": 2986.74,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 93.299747686,
+      "last_dep_amt": 93.299870969,
       "dep_events": [
         {
           "date": "2025-10-05",
@@ -1819,7 +1819,7 @@
           "capital_usd": 0.0,
           "src": "onchain_20261031",
           "estimated": true,
-          "note": "Liquidación inferida: colateral y deuda bajaron sin operación propia (Jupiter Lend no deja tx en la posición). Cantidad estimada ±1 SOL."
+          "note": "Liquidaci\u00f3n inferida: colateral y deuda bajaron sin operaci\u00f3n propia (Jupiter Lend no deja tx en la posici\u00f3n). Cantidad estimada \u00b11 SOL."
         },
         {
           "date": "2026-02-06",
@@ -2009,13 +2009,13 @@
       "position_account": "CN6aX8adaWkCFgX8UTMVB9TXg1ih3hVkM9kU4x485MBJ",
       "last_bor_amts": {
         "USDC": [
-          4291.860914,
-          0.9991316562585022
+          4291.868564,
+          0.9991074082770994
         ]
       },
       "last_update": "2026-12-04",
       "capital_usd_onchain": 9028.71,
-      "capital_source": "auditoría independiente 2026-10-31 (flujos de la wallet, sin rent)"
+      "capital_source": "auditor\u00eda independiente 2026-10-31 (flujos de la wallet, sin rent)"
     },
     "HutJLKP1BFzs7RgeMGVPbHrghM1tfpB4aCZoQ6LVx3DW": {
       "first_seen": "2026-05-25",
@@ -2023,7 +2023,7 @@
       "entry_bor_usd": 8929.62,
       "entry_net_usd": 6292.41,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 207.010100466,
+      "last_dep_amt": 207.010374003,
       "dep_events": [
         {
           "date": "2025-09-28",
@@ -2235,7 +2235,7 @@
           "capital_usd": 0.0,
           "src": "onchain_20261031",
           "estimated": true,
-          "note": "Liquidación inferida: colateral y deuda bajaron sin operación propia (Jupiter Lend no deja tx en la posición). Cantidad estimada ±1 SOL."
+          "note": "Liquidaci\u00f3n inferida: colateral y deuda bajaron sin operaci\u00f3n propia (Jupiter Lend no deja tx en la posici\u00f3n). Cantidad estimada \u00b11 SOL."
         },
         {
           "date": "2026-02-06",
@@ -2295,13 +2295,13 @@
       "position_account": "83a1zqkDxW1NdrS5Ux4wv4QNvS4ymfJdJLijFfBr4UMK",
       "last_bor_amts": {
         "USDC": [
-          9192.942649,
-          0.9991316562585022
+          9192.959036,
+          0.9991074082770994
         ]
       },
       "last_update": "2026-12-04",
       "capital_usd_onchain": 21231.57,
-      "capital_source": "auditoría independiente 2026-10-31 (flujos de la wallet, sin rent)"
+      "capital_source": "auditor\u00eda independiente 2026-10-31 (flujos de la wallet, sin rent)"
     },
     "AQcWKQsLqemrrLmi5kahvnGNfXWxZBBHqJ6rSEo5uV7s": {
       "first_seen": "2026-05-25",
@@ -2309,7 +2309,7 @@
       "entry_bor_usd": 3030.96695145,
       "entry_net_usd": 1859.59936153,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 58.241775547,
+      "last_dep_amt": 58.241852442,
       "dep_events": [
         {
           "date": "2025-10-05",
@@ -2500,12 +2500,12 @@
       "last_bor_amts": {
         "cbBTC": [
           0.0391989,
-          51287.73342942569
+          50596.4961589698
         ]
       },
       "last_update": "2026-12-04",
       "capital_usd_onchain": 5997.37,
-      "capital_source": "auditoría independiente 2026-10-31 (flujos de la wallet, sin rent)"
+      "capital_source": "auditor\u00eda independiente 2026-10-31 (flujos de la wallet, sin rent)"
     },
     "vaE4WWZ6Fx3ft7U4Rk1dF1oMBZfjByCv331rfumUZeD": {
       "first_seen": "2026-05-25",
@@ -2513,7 +2513,7 @@
       "entry_bor_usd": 9297.565046475,
       "entry_net_usd": 5201.271939197,
       "dep_token_sym": "cbBTC",
-      "last_dep_amt": 0.23747264,
+      "last_dep_amt": 0.24753433,
       "dep_events": [
         {
           "date": "2025-10-05",
@@ -2710,6 +2710,14 @@
           "price": 53508.81339408113,
           "usd": 1034.8577756008606,
           "capital_usd": 1034.8577756008606
+        },
+        {
+          "date": "2026-12-04",
+          "kind": "deposit",
+          "amt": 0.010061689999999984,
+          "price": 50596.4961589698,
+          "usd": 509.08625943774405,
+          "capital_usd": 509.08625943774405
         }
       ],
       "dep_history_fetched": true,
@@ -2719,13 +2727,13 @@
       "position_account": "9onwRwjGdLyfH7JiFFLu6srZzFtTPh9NsvKqAnH5RnYB",
       "last_bor_amts": {
         "USDC": [
-          9571.957458,
-          0.9991316562585022
+          9571.974568,
+          0.9991074082770994
         ]
       },
       "last_update": "2026-12-04",
       "capital_usd_onchain": 12301.13,
-      "capital_source": "auditoría independiente 2026-10-31 (flujos de la wallet, sin rent)"
+      "capital_source": "auditor\u00eda independiente 2026-10-31 (flujos de la wallet, sin rent)"
     }
   },
   "aave_entries": {
@@ -2793,7 +2801,7 @@
         },
         "WETH": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 5.282925231519017,
+          "last_dep_amt": 5.282927064915272,
           "dep_events": [
             {
               "date": "2025-09-13",
@@ -2897,7 +2905,7 @@
         },
         "ARB": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 83.34844413297942,
+          "last_dep_amt": 83.34844646588505,
           "dep_events": [
             {
               "date": "2026-05-27",
@@ -2915,7 +2923,7 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          12507.116964,
+          12507.13854,
           0.99982601
         ]
       },
@@ -2929,7 +2937,7 @@
       "tokens": {
         "WETH": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 13.798917239961408,
+          "last_dep_amt": 13.798924153520362,
           "dep_events": [
             {
               "date": "2025-10-05",
@@ -3141,7 +3149,7 @@
         },
         "USDC": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 168.999072,
+          "last_dep_amt": 168.999329,
           "dep_events": [
             {
               "date": "2026-05-27",
@@ -3323,7 +3331,7 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          33833.250767,
+          33833.314012,
           0.99974337
         ]
       },
@@ -3333,83 +3341,83 @@
   "alert_log": [
     {
       "ts": "2026-12-03 11:07:27 UTC+1",
-      "msg": "✅ Colchón de Jup Lend cbBTC/USDC recuperado: 16.7% (sobre el 15%)."
+      "msg": "\u2705 Colch\u00f3n de Jup Lend cbBTC/USDC recuperado: 16.7% (sobre el 15%)."
     },
     {
       "ts": "2026-12-03 13:07:25 UTC+1",
-      "msg": "🪂 Jup Lend cbBTC/USDC colchón 14.3% — repagar ~$1,193.50"
+      "msg": "\ud83e\ude82 Jup Lend cbBTC/USDC colch\u00f3n 14.3% \u2014 repagar ~$1,193.50"
     },
     {
       "ts": "2026-12-03 14:07:24 UTC+1",
-      "msg": "🪂 Jup Lend SOL/USDC colchón 14.9% — repagar ~$506.97"
+      "msg": "\ud83e\ude82 Jup Lend SOL/USDC colch\u00f3n 14.9% \u2014 repagar ~$506.97"
     },
     {
       "ts": "2026-12-03 15:07:27 UTC+1",
-      "msg": "✅ Colchón de Jup Lend cbBTC/USDC recuperado: 15.5% (sobre el 15%)."
+      "msg": "\u2705 Colch\u00f3n de Jup Lend cbBTC/USDC recuperado: 15.5% (sobre el 15%)."
     },
     {
       "ts": "2026-12-03 15:07:28 UTC+1",
-      "msg": "✅ Colchón de Jup Lend SOL/USDC recuperado: 18.2% (sobre el 15%)."
+      "msg": "\u2705 Colch\u00f3n de Jup Lend SOL/USDC recuperado: 18.2% (sobre el 15%)."
     },
     {
       "ts": "2026-12-03 16:07:26 UTC+1",
-      "msg": "🪂 Jup Lend cbBTC/USDC colchón 14.7% — repagar ~$1,156.18"
+      "msg": "\ud83e\ude82 Jup Lend cbBTC/USDC colch\u00f3n 14.7% \u2014 repagar ~$1,156.18"
     },
     {
       "ts": "2026-12-03 17:07:24 UTC+1",
-      "msg": "✅ Colchón de Jup Lend cbBTC/USDC recuperado: 18.0% (sobre el 15%)."
+      "msg": "\u2705 Colch\u00f3n de Jup Lend cbBTC/USDC recuperado: 18.0% (sobre el 15%)."
     },
     {
       "ts": "2026-12-03 19:07:26 UTC+1",
-      "msg": "🪂 Jup Lend cbBTC/USDC colchón 14.9% — repagar ~$1,137.53"
+      "msg": "\ud83e\ude82 Jup Lend cbBTC/USDC colch\u00f3n 14.9% \u2014 repagar ~$1,137.53"
     },
     {
       "ts": "2026-12-03 21:07:37 UTC+1",
-      "msg": "🚨 Jup Lend (cbBTC/USDC) HF=1.140 CRÍTICO"
+      "msg": "\ud83d\udea8 Jup Lend (cbBTC/USDC) HF=1.140 CR\u00cdTICO"
     },
     {
       "ts": "2026-12-03 21:21:43 UTC+1",
-      "msg": "✅ Jup Lend (cbBTC/USDC) HF=1.172 fuera de crítico"
+      "msg": "\u2705 Jup Lend (cbBTC/USDC) HF=1.172 fuera de cr\u00edtico"
     },
     {
       "ts": "2026-12-03 23:07:27 UTC+1",
-      "msg": "✅ Colchón de Jup Lend cbBTC/USDC recuperado: 16.4% (sobre el 15%)."
+      "msg": "\u2705 Colch\u00f3n de Jup Lend cbBTC/USDC recuperado: 16.4% (sobre el 15%)."
     },
     {
       "ts": "2026-12-04 03:07:24 UTC+1",
-      "msg": "🪂 Jup Lend cbBTC/USDC colchón 14.6% — repagar ~$1,160.61"
+      "msg": "\ud83e\ude82 Jup Lend cbBTC/USDC colch\u00f3n 14.6% \u2014 repagar ~$1,160.61"
     },
     {
       "ts": "2026-12-04 06:07:28 UTC+1",
-      "msg": "🚨 Jup Lend (cbBTC/USDC) HF=1.148 CRÍTICO"
+      "msg": "\ud83d\udea8 Jup Lend (cbBTC/USDC) HF=1.148 CR\u00cdTICO"
     },
     {
       "ts": "2026-12-04 06:21:33 UTC+1",
-      "msg": "✅ Jup Lend (cbBTC/USDC) HF=1.155 fuera de crítico"
+      "msg": "\u2705 Jup Lend (cbBTC/USDC) HF=1.155 fuera de cr\u00edtico"
     },
     {
       "ts": "2026-12-04 08:07:28 UTC+1",
-      "msg": "🚨 Jup Lend (cbBTC/USDC) HF=1.143 CRÍTICO"
+      "msg": "\ud83d\udea8 Jup Lend (cbBTC/USDC) HF=1.143 CR\u00cdTICO"
     },
     {
       "ts": "2026-12-04 08:21:35 UTC+1",
-      "msg": "🚨 Jup Lend (cbBTC/USDC) HF=1.140 CRÍTICO"
+      "msg": "\ud83d\udea8 Jup Lend (cbBTC/USDC) HF=1.140 CR\u00cdTICO"
     },
     {
       "ts": "2026-12-04 08:35:41 UTC+1",
-      "msg": "🚨 Jup Lend (cbBTC/USDC) HF=1.149 CRÍTICO"
+      "msg": "\ud83d\udea8 Jup Lend (cbBTC/USDC) HF=1.149 CR\u00cdTICO"
     },
     {
       "ts": "2026-12-04 08:49:47 UTC+1",
-      "msg": "🚨 Jup Lend (cbBTC/USDC) HF=1.138 CRÍTICO"
+      "msg": "\ud83d\udea8 Jup Lend (cbBTC/USDC) HF=1.138 CR\u00cdTICO"
     },
     {
       "ts": "2026-12-04 09:35:20 UTC+1",
-      "msg": "✅ Jup Lend (cbBTC/USDC) HF=1.153 fuera de crítico"
+      "msg": "\u2705 Jup Lend (cbBTC/USDC) HF=1.153 fuera de cr\u00edtico"
     },
     {
       "ts": "2026-12-04 09:35:20 UTC+1",
-      "msg": "🪂 Jup Lend cbBTC/USDC colchón 13.2% — repagar ~$1,296.50"
+      "msg": "\ud83e\ude82 Jup Lend cbBTC/USDC colch\u00f3n 13.2% \u2014 repagar ~$1,296.50"
     }
   ],
   "last_daily_summary": "2026-06-04",
