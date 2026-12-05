@@ -38,6 +38,23 @@ jobs:
           ORCA_DISABLED: "1"         # sin posiciones Orca activas; quitar si abres una
         run: python -u portfolio_monitor.py
 
+      - name: Enviar dashboard a Telegram (cada hora)
+        # HASTA NUEVA ORDEN: el HTML se envía en todas las ejecuciones (también
+        # las horarias de cron-job.org). Para volver a enviarlo solo a mano,
+        # añadir de nuevo "&& inputs.enviar_dashboard" al final de esta condición.
+        if: success() && github.event_name == 'workflow_dispatch'
+        env:
+          TELEGRAM_TOKEN:   ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -f dashboard_enviado.flag ]; then
+            echo "El resumen diario ya adjuntó el dashboard: no se reenvía"; exit 0
+          fi
+          curl -sS -f -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendDocument" \
+            -F chat_id="${TELEGRAM_CHAT_ID}" \
+            --form-string caption="$(TZ=Europe/Madrid date '+Dashboard %Y-%m-%d %H:%M')" \
+            -F document=@portfolio_dashboard.html > /dev/null && echo "Dashboard enviado"
+
       - name: Vigilancia cada 15 min si hay HF crítico
         # Si alguna posición está en crítico (HF < 1,15), la misma ejecución
         # vuelve a comprobar 3 veces más, cada 15 min (sin depender del
@@ -59,23 +76,6 @@ jobs:
             sleep 840
             python -u portfolio_monitor.py
           done
-
-      - name: Enviar dashboard a Telegram (cada hora)
-        # HASTA NUEVA ORDEN: el HTML se envía en todas las ejecuciones (también
-        # las horarias de cron-job.org). Para volver a enviarlo solo a mano,
-        # añadir de nuevo "&& inputs.enviar_dashboard" al final de esta condición.
-        if: success() && github.event_name == 'workflow_dispatch'
-        env:
-          TELEGRAM_TOKEN:   ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          if [ -f dashboard_enviado.flag ]; then
-            echo "El resumen diario ya adjuntó el dashboard: no se reenvía"; exit 0
-          fi
-          curl -sS -f -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendDocument" \
-            -F chat_id="${TELEGRAM_CHAT_ID}" \
-            --form-string caption="$(TZ=Europe/Madrid date '+Dashboard %Y-%m-%d %H:%M')" \
-            -F document=@portfolio_dashboard.html > /dev/null && echo "Dashboard enviado"
 
       - name: Guardar estado en el repositorio
         if: success() || failure()
