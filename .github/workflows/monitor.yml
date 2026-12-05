@@ -87,7 +87,8 @@ jobs:
             echo "Sin cambios de estado"
           else
             git commit -m "Estado $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase --autostash && git push
+            # Si otra ejecución guardó antes, prevalece el estado de esta (el más reciente)
+            git pull --rebase -X theirs --autostash && git push
           fi
 
       - name: Dashboard descargable (7 días)
