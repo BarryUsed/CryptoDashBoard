@@ -130,8 +130,18 @@ def _send_raw(text: str) -> bool:
         }).encode()
         req = urllib.request.Request(
             url, data=body, headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=10) as r: r.read()
-        return True
+        # Reintentos ante fallos de red puntuales (conexión cortada, timeout)
+        for _try in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=15) as r: r.read()
+                return True
+            except urllib.error.HTTPError:
+                raise
+            except Exception as _e:
+                if _try == 3:
+                    raise
+                print("  ! Telegram: fallo de red (%s), reintento %d/3" % (_e, _try + 1))
+                time.sleep(5)
     except urllib.error.HTTPError as e:
         # 400 = Telegram no entiende el HTML (p.ej. un "<" suelto): se reenvía
         # como texto plano para que el aviso no se pierda nunca.

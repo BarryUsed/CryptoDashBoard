@@ -50,10 +50,11 @@ jobs:
           if [ -f dashboard_enviado.flag ]; then
             echo "El resumen diario ya adjuntó el dashboard: no se reenvía"; exit 0
           fi
-          curl -sS -f -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendDocument" \
+          curl -sS -f --retry 4 --retry-delay 5 --retry-all-errors --max-time 60 -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendDocument" \
             -F chat_id="${TELEGRAM_CHAT_ID}" \
             --form-string caption="$(TZ=Europe/Madrid date '+Dashboard %Y-%m-%d %H:%M')" \
-            -F document=@portfolio_dashboard.html > /dev/null && echo "Dashboard enviado"
+            -F document=@portfolio_dashboard.html > /dev/null && echo "Dashboard enviado" \
+            || echo "::warning::No se pudo enviar el HTML a Telegram (fallo de red puntual)"
 
       - name: Vigilancia cada 15 min si hay HF crítico
         # Si alguna posición está en crítico (HF < 1,15), la misma ejecución
