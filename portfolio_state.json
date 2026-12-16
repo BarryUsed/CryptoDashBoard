@@ -1135,21 +1135,21 @@
     },
     {
       "date": "2026-12-16",
-      "total": 32919.95747981043,
+      "total": 33407.52841706531,
       "orca": 0,
-      "loopings": 31683.13740967956,
-      "kamino": 4300.07,
-      "jup": 7305.94,
-      "aave": 20077.13,
-      "wallet": 1236.82,
-      "ltv": 70.69,
-      "hf_min": 1.119,
-      "apy": -6.7,
-      "sol_px": 55.35
+      "loopings": 32162.989318662985,
+      "kamino": 4379.21,
+      "jup": 7442.47,
+      "aave": 20341.32,
+      "wallet": 1244.54,
+      "ltv": 70.38,
+      "hf_min": 1.124,
+      "apy": -6.58,
+      "sol_px": 55.7
     }
   ],
   "last_notified_hf": {
-    "kamino_GZd2pWzq": "DANGER",
+    "kamino_GZd2pWzq": "WARNING",
     "jup_lend_jlp_usdc": "OK",
     "jup_lend_wsol_usdc": "OK",
     "jup_lend_cbbtc_usdc": "OK",
@@ -1169,7 +1169,7 @@
       "entry_bor_usd": 10072.01,
       "entry_net_usd": 8112.39,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 256.35994122342385,
+      "last_dep_amt": 256.36056846759107,
       "dep_events": [
         {
           "date": "2025-09-22",
@@ -1739,8 +1739,8 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          9893.031113254576,
-          0.99985354
+          9893.077812678672,
+          0.99985011
         ]
       },
       "last_update": "2026-12-16",
@@ -1863,8 +1863,8 @@
       "position_account": "Du7o5SuAkYiAUFfRFNDdbGKsej1gpBFQ4XvEZRnB6R2e",
       "last_bor_amts": {
         "USDC": [
-          3531.791164,
-          0.9995289267402822
+          3531.802583,
+          0.9995596217127014
         ]
       },
       "last_update": "2026-12-16",
@@ -1877,7 +1877,7 @@
       "entry_bor_usd": 4168.93,
       "entry_net_usd": 2986.74,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 75.14628782,
+      "last_dep_amt": 75.146495418,
       "dep_events": [
         {
           "date": "2025-10-05",
@@ -2216,8 +2216,8 @@
       "position_account": "CN6aX8adaWkCFgX8UTMVB9TXg1ih3hVkM9kU4x485MBJ",
       "last_bor_amts": {
         "USDC": [
-          3013.359857,
-          0.9995289267402822
+          3013.3696,
+          0.9995596217127014
         ]
       },
       "last_update": "2026-12-16",
@@ -2230,7 +2230,7 @@
       "entry_bor_usd": 8929.62,
       "entry_net_usd": 6292.41,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 217.282325536,
+      "last_dep_amt": 217.282925798,
       "dep_events": [
         {
           "date": "2025-09-28",
@@ -2518,8 +2518,8 @@
       "position_account": "83a1zqkDxW1NdrS5Ux4wv4QNvS4ymfJdJLijFfBr4UMK",
       "last_bor_amts": {
         "USDC": [
-          8830.364317,
-          0.9995289267402822
+          8830.392868,
+          0.9995596217127014
         ]
       },
       "last_update": "2026-12-16",
@@ -2967,8 +2967,8 @@
       "position_account": "9onwRwjGdLyfH7JiFFLu6srZzFtTPh9NsvKqAnH5RnYB",
       "last_bor_amts": {
         "USDC": [
-          6112.450195,
-          0.9995289267402822
+          6112.469958,
+          0.9995596217127014
         ]
       },
       "last_update": "2026-12-16",
@@ -3041,7 +3041,7 @@
         },
         "WETH": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 5.284507180436671,
+          "last_dep_amt": 5.2845110006521825,
           "dep_events": [
             {
               "date": "2025-09-13",
@@ -3145,7 +3145,7 @@
         },
         "ARB": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 83.3506627470543,
+          "last_dep_amt": 83.3506684478403,
           "dep_events": [
             {
               "date": "2026-05-27",
@@ -3163,7 +3163,7 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          11185.358683,
+          11185.396562,
           0.99980828
         ]
       },
@@ -3187,7 +3187,7 @@
       "tokens": {
         "WETH": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 13.805600256772365,
+          "last_dep_amt": 13.805615190721506,
           "dep_events": [
             {
               "date": "2025-10-05",
@@ -3399,7 +3399,7 @@
         },
         "USDC": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 169.175352,
+          "last_dep_amt": 169.175818,
           "dep_events": [
             {
               "date": "2026-05-27",
@@ -3413,7 +3413,7 @@
         },
         "cbBTC": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 0.6337283,
+          "last_dep_amt": 0.63372831,
           "dep_events": [
             {
               "date": "2025-10-12",
@@ -3581,7 +3581,7 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          33881.430438,
+          33881.554789,
           0.99985681
         ]
       },
@@ -3589,30 +3589,6 @@
     }
   },
   "alert_log": [
-    {
-      "ts": "2026-12-16 00:49:19 UTC+1",
-      "msg": "\ud83d\udea8 Kamino Main Market (SOL/USDC) HF=1.138 CR\u00cdTICO"
-    },
-    {
-      "ts": "2026-12-16 01:17:32 UTC+1",
-      "msg": "\ud83d\udea8 Kamino Main Market (SOL/USDC) HF=1.137 CR\u00cdTICO"
-    },
-    {
-      "ts": "2026-12-16 01:17:32 UTC+1",
-      "msg": "\ud83d\udea8 Jup Lend (wSOL/USDC) HF=1.145 CR\u00cdTICO"
-    },
-    {
-      "ts": "2026-12-16 01:17:32 UTC+1",
-      "msg": "\ud83d\udea8 Jup Lend (JLP/USDC) HF=1.112 CR\u00cdTICO"
-    },
-    {
-      "ts": "2026-12-16 01:31:36 UTC+1",
-      "msg": "\ud83d\udea8 Kamino Main Market (SOL/USDC) HF=1.146 CR\u00cdTICO"
-    },
-    {
-      "ts": "2026-12-16 01:31:54 UTC+1",
-      "msg": "\u2705 Jup Lend (wSOL/USDC) HF=1.154 fuera de cr\u00edtico"
-    },
     {
       "ts": "2026-12-16 01:31:54 UTC+1",
       "msg": "\ud83d\udea8 Jup Lend (JLP/USDC) HF=1.117 CR\u00cdTICO"
@@ -3662,25 +3638,41 @@
       "msg": "\ud83d\udea8 Jup Lend (JLP/USDC) HF=1.116 CR\u00cdTICO"
     },
     {
-      "ts": "2026-12-16 03:25:15 UTC+1",
-      "msg": "\ud83d\udea8 Kamino Main Market (SOL/USDC) HF=1.145 CR\u00cdTICO"
-    },
-    {
-      "ts": "2026-12-16 03:25:15 UTC+1",
-      "msg": "\ud83d\udea8 Jup Lend (JLP/USDC) HF=1.117 CR\u00cdTICO"
-    },
-    {
-      "ts": "2026-12-16 03:39:21 UTC+1",
+      "ts": "2026-12-16 03:39:39 UTC+1",
       "msg": "\ud83d\udea8 Kamino Main Market (SOL/USDC) HF=1.148 CR\u00cdTICO"
     },
     {
-      "ts": "2026-12-16 03:39:21 UTC+1",
-      "msg": "\ud83d\udea8 Jup Lend (JLP/USDC) HF=1.119 CR\u00cdTICO"
+      "ts": "2026-12-16 03:39:39 UTC+1",
+      "msg": "\ud83d\udea8 Jup Lend (JLP/USDC) HF=1.120 CR\u00cdTICO"
+    },
+    {
+      "ts": "2026-12-16 03:53:45 UTC+1",
+      "msg": "\u2705 Kamino Main Market (SOL/USDC) HF=1.152 fuera de cr\u00edtico"
+    },
+    {
+      "ts": "2026-12-16 03:53:45 UTC+1",
+      "msg": "\ud83d\udea8 Jup Lend (JLP/USDC) HF=1.123 CR\u00cdTICO"
+    },
+    {
+      "ts": "2026-12-16 03:53:45 UTC+1",
+      "msg": "\u2705 Colch\u00f3n de Jup Lend SOL/USDC recuperado: 15.1% (sobre el 15%)."
+    },
+    {
+      "ts": "2026-12-16 04:07:50 UTC+1",
+      "msg": "\ud83d\udea8 Jup Lend (JLP/USDC) HF=1.122 CR\u00cdTICO"
+    },
+    {
+      "ts": "2026-12-16 04:07:50 UTC+1",
+      "msg": "\ud83e\ude82 Jup Lend SOL/USDC colch\u00f3n 14.0% \u2014 repagar ~$1,132.35"
+    },
+    {
+      "ts": "2026-12-16 04:21:55 UTC+1",
+      "msg": "\ud83d\udea8 Jup Lend (JLP/USDC) HF=1.124 CR\u00cdTICO"
     }
   ],
   "last_daily_summary": "2026-06-04",
   "last_notified_hf_ts": {
-    "kamino_GZd2pWzq": "2026-12-16T02:39:21.305315+00:00",
+    "kamino_GZd2pWzq": "2026-12-16T02:39:39.273127+00:00",
     "jup_lend_jlp_usdc": "2026-06-11T17:01:03.563867+00:00",
     "jup_lend_wsol_usdc": "2026-06-11T17:01:04.207245+00:00",
     "jup_lend_wsol_cbbtc": "2026-06-11T17:01:04.866106+00:00",
@@ -3689,8 +3681,8 @@
     "aave_base": "2026-12-06T01:10:08.143256+00:00",
     "jup_lend_vaE4WWZ6": "2026-12-05T15:56:52.769218+00:00",
     "jup_lend_2Y1V4mnW": "2026-12-05T15:56:52.769284+00:00",
-    "jup_lend_HutJLKP1": "2026-12-15T23:49:04.880067+00:00",
-    "jup_lend_SHhD3ZrD": "2026-12-16T02:39:21.305392+00:00"
+    "jup_lend_HutJLKP1": "2026-12-16T01:42:40.015152+00:00",
+    "jup_lend_SHhD3ZrD": "2026-12-16T03:21:55.678001+00:00"
   },
   "last_target_alert_ts": {},
   "portfolio_alert_state": {
@@ -3706,7 +3698,7 @@
     "delev_aave_base": "OFF",
     "delev_vaE4WWZ6": "OFF",
     "delev_SHhD3ZrD": "ON",
-    "delev_2Y1V4mnW": "ON",
+    "delev_2Y1V4mnW": "OFF",
     "delev_HutJLKP1": "ON",
     "delev_GZd2pWzq": "ON",
     "delev_AQcWKQsL": "OFF"
@@ -3715,7 +3707,7 @@
     "drawdown": "2026-06-11T15:00:33.296316+00:00",
     "delev_2Y1V4mnW": "2026-12-15T23:49:19.851415+00:00",
     "delev_vaE4WWZ6": "2026-12-05T23:02:43.356444+00:00",
-    "delev_HutJLKP1": "2026-12-15T20:59:10.323920+00:00",
+    "delev_HutJLKP1": "2026-12-16T03:07:50.377377+00:00",
     "delev_SHhD3ZrD": "2026-12-15T22:24:18.431309+00:00",
     "delev_GZd2pWzq": "2026-12-15T22:24:18.431309+00:00",
     "delev_aave_arb": "2026-12-05T12:38:48.106574+00:00",
