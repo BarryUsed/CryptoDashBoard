@@ -1195,17 +1195,17 @@
     },
     {
       "date": "2026-12-22",
-      "total": 37159.7056620661,
+      "total": 38907.80312413494,
       "orca": 0,
-      "loopings": 35864.030094595626,
-      "kamino": 4971.8,
-      "jup": 8371.5,
-      "aave": 22520.73,
-      "wallet": 1295.68,
-      "ltv": 68.08,
-      "hf_min": 1.152,
-      "apy": -5.88,
-      "sol_px": 57.97
+      "loopings": 37590.76784799705,
+      "kamino": 5206.22,
+      "jup": 8829.59,
+      "aave": 23554.96,
+      "wallet": 1317.04,
+      "ltv": 67.05,
+      "hf_min": 1.162,
+      "apy": -5.56,
+      "sol_px": 58.93
     }
   ],
   "last_notified_hf": {
@@ -1229,7 +1229,7 @@
       "entry_bor_usd": 10072.01,
       "entry_net_usd": 8112.39,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 256.51509531511294,
+      "last_dep_amt": 256.51564170403566,
       "dep_events": [
         {
           "date": "2025-09-22",
@@ -1799,8 +1799,8 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          9905.860149525446,
-          0.99980493
+          9905.897792225598,
+          0.99978257
         ]
       },
       "last_update": "2026-12-22",
@@ -1923,8 +1923,8 @@
       "position_account": "Du7o5SuAkYiAUFfRFNDdbGKsej1gpBFQ4XvEZRnB6R2e",
       "last_bor_amts": {
         "USDC": [
-          3534.746831,
-          0.9996539261070603
+          3534.756813,
+          0.9995960263500372
         ]
       },
       "last_update": "2026-12-22",
@@ -1937,7 +1937,7 @@
       "entry_bor_usd": 4168.93,
       "entry_net_usd": 2986.74,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 75.196540752,
+      "last_dep_amt": 75.196692733,
       "dep_events": [
         {
           "date": "2025-10-05",
@@ -2276,8 +2276,8 @@
       "position_account": "CN6aX8adaWkCFgX8UTMVB9TXg1ih3hVkM9kU4x485MBJ",
       "last_bor_amts": {
         "USDC": [
-          3015.881662,
-          0.9996539261070603
+          3015.890179,
+          0.9995960263500372
         ]
       },
       "last_update": "2026-12-22",
@@ -2290,7 +2290,7 @@
       "entry_bor_usd": 8929.62,
       "entry_net_usd": 6292.41,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 217.427629772,
+      "last_dep_amt": 217.428069218,
       "dep_events": [
         {
           "date": "2025-09-28",
@@ -2578,8 +2578,8 @@
       "position_account": "83a1zqkDxW1NdrS5Ux4wv4QNvS4ymfJdJLijFfBr4UMK",
       "last_bor_amts": {
         "USDC": [
-          8837.754226,
-          0.9996539261070603
+          8837.779184,
+          0.9995960263500372
         ]
       },
       "last_update": "2026-12-22",
@@ -3027,8 +3027,8 @@
       "position_account": "9onwRwjGdLyfH7JiFFLu6srZzFtTPh9NsvKqAnH5RnYB",
       "last_bor_amts": {
         "USDC": [
-          6117.56555,
-          0.9996539261070603
+          6117.582826,
+          0.9995960263500372
         ]
       },
       "last_update": "2026-12-22",
@@ -3045,7 +3045,7 @@
       "tokens": {
         "WBTC": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 0.22731818,
+          "last_dep_amt": 0.22731819,
           "dep_events": [
             {
               "date": "2025-09-19",
@@ -3101,7 +3101,7 @@
         },
         "WETH": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 5.285391408810907,
+          "last_dep_amt": 5.285394103151716,
           "dep_events": [
             {
               "date": "2025-09-13",
@@ -3205,7 +3205,7 @@
         },
         "ARB": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 83.35147326256843,
+          "last_dep_amt": 83.35147562298658,
           "dep_events": [
             {
               "date": "2026-05-27",
@@ -3223,7 +3223,7 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          11193.761979,
+          11193.787347,
           0.99983465
         ]
       },
@@ -3247,7 +3247,7 @@
       "tokens": {
         "WETH": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 13.809128090723014,
+          "last_dep_amt": 13.809139176029035,
           "dep_events": [
             {
               "date": "2025-10-05",
@@ -3459,7 +3459,7 @@
         },
         "USDC": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 169.282584,
+          "last_dep_amt": 169.282914,
           "dep_events": [
             {
               "date": "2026-05-27",
@@ -3641,7 +3641,7 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          33909.897123,
+          33909.984433,
           0.99977
         ]
       },
