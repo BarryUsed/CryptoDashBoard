@@ -1,12 +1,6 @@
 {
   "history": [
     {
-      "date": "2026-06-04",
-      "total": 59987.72065343532,
-      "orca": 0,
-      "loopings": 59864.98975243716
-    },
-    {
       "date": "2026-06-05",
       "total": 54461.37091800273,
       "orca": 0,
@@ -1254,6 +1248,20 @@
       "hf_min": 1.174,
       "apy": -5.41,
       "sol_px": 59.27
+    },
+    {
+      "date": "2026-12-29",
+      "total": 42764.2970807457,
+      "orca": 0,
+      "loopings": 41431.994250436444,
+      "kamino": 5356.79,
+      "jup": 9476.47,
+      "aave": 26598.73,
+      "wallet": 1332.3,
+      "ltv": 64.89,
+      "hf_min": 1.178,
+      "apy": -5.37,
+      "sol_px": 59.47
     }
   ],
   "last_notified_hf": {
@@ -1277,7 +1285,7 @@
       "entry_bor_usd": 10072.01,
       "entry_net_usd": 8112.39,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 256.66924844282823,
+      "last_dep_amt": 256.6697428646527,
       "dep_events": [
         {
           "date": "2025-09-22",
@@ -1847,8 +1855,8 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          9915.26639953319,
-          0.99975008
+          9915.299056493832,
+          0.99977811
         ]
       },
       "last_update": "2026-12-28",
@@ -1971,8 +1979,8 @@
       "position_account": "Du7o5SuAkYiAUFfRFNDdbGKsej1gpBFQ4XvEZRnB6R2e",
       "last_bor_amts": {
         "USDC": [
-          3537.77878,
-          0.9996959773399977
+          3537.789153,
+          0.9997304447642772
         ]
       },
       "last_update": "2026-12-28",
@@ -1985,7 +1993,7 @@
       "entry_bor_usd": 4168.93,
       "entry_net_usd": 2986.74,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 75.241324783,
+      "last_dep_amt": 75.241475788,
       "dep_events": [
         {
           "date": "2025-10-05",
@@ -2324,8 +2332,8 @@
       "position_account": "CN6aX8adaWkCFgX8UTMVB9TXg1ih3hVkM9kU4x485MBJ",
       "last_bor_amts": {
         "USDC": [
-          3018.468552,
-          0.9996959773399977
+          3018.477402,
+          0.9997304447642772
         ]
       },
       "last_update": "2026-12-28",
@@ -2338,7 +2346,7 @@
       "entry_bor_usd": 8929.62,
       "entry_net_usd": 6292.41,
       "dep_token_sym": "wSOL",
-      "last_dep_amt": 217.557120912,
+      "last_dep_amt": 217.557557537,
       "dep_events": [
         {
           "date": "2025-09-28",
@@ -2626,8 +2634,8 @@
       "position_account": "83a1zqkDxW1NdrS5Ux4wv4QNvS4ymfJdJLijFfBr4UMK",
       "last_bor_amts": {
         "USDC": [
-          8845.33486,
-          0.9996959773399977
+          8845.360795,
+          0.9997304447642772
         ]
       },
       "last_update": "2026-12-28",
@@ -2844,7 +2852,7 @@
       "entry_bor_usd": 9297.565046475,
       "entry_net_usd": 5201.271939197,
       "dep_token_sym": "cbBTC",
-      "last_dep_amt": 0.18421552,
+      "last_dep_amt": 0.18421553,
       "dep_events": [
         {
           "date": "2025-10-05",
@@ -3075,8 +3083,8 @@
       "position_account": "9onwRwjGdLyfH7JiFFLu6srZzFtTPh9NsvKqAnH5RnYB",
       "last_bor_amts": {
         "USDC": [
-          6122.812927,
-          0.9996959773399977
+          6122.830879,
+          0.9997304447642772
         ]
       },
       "last_update": "2026-12-28",
@@ -3149,7 +3157,7 @@
         },
         "WETH": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 5.286188320027932,
+          "last_dep_amt": 5.2861910402628585,
           "dep_events": [
             {
               "date": "2025-09-13",
@@ -3253,7 +3261,7 @@
         },
         "ARB": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 83.35217415667154,
+          "last_dep_amt": 83.35217653397743,
           "dep_events": [
             {
               "date": "2026-05-27",
@@ -3271,7 +3279,7 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          11201.655626,
+          11201.682239,
           0.99983526
         ]
       },
@@ -3295,7 +3303,7 @@
       "tokens": {
         "WETH": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 13.81235955697311,
+          "last_dep_amt": 13.812370068350214,
           "dep_events": [
             {
               "date": "2025-10-05",
@@ -3507,7 +3515,7 @@
         },
         "USDC": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 169.382302,
+          "last_dep_amt": 169.382648,
           "dep_events": [
             {
               "date": "2026-05-27",
@@ -3521,7 +3529,7 @@
         },
         "cbBTC": {
           "first_seen": "2026-05-27",
-          "last_dep_amt": 0.63373023,
+          "last_dep_amt": 0.63373024,
           "dep_events": [
             {
               "date": "2025-10-12",
@@ -3689,7 +3697,7 @@
       "reconciled_onchain": "2026-10-31",
       "last_bor_amts": {
         "USDC": [
-          33936.056788,
+          33936.146977,
           0.99983
         ]
       },
@@ -3697,10 +3705,6 @@
     }
   },
   "alert_log": [
-    {
-      "ts": "2026-12-22 20:39:21 UTC+1",
-      "msg": "\ud83d\udea8 Jup Lend (JLP/USDC) HF=1.146 CR\u00cdTICO"
-    },
     {
       "ts": "2026-12-22 20:39:21 UTC+1",
       "msg": "\ud83e\ude82 Jup Lend JLP/USDC colch\u00f3n 12.8% \u2014 repagar ~$495.58"
@@ -3776,6 +3780,10 @@
     {
       "ts": "2026-12-28 22:37:29 UTC+1",
       "msg": "\ud83e\ude82 Jup Lend JLP/USDC colch\u00f3n 14.8% \u2014 repagar ~$423.24"
+    },
+    {
+      "ts": "2026-12-29 00:07:27 UTC+1",
+      "msg": "\u2705 Colch\u00f3n de Jup Lend JLP/USDC recuperado: 15.1% (sobre el 15%)."
     }
   ],
   "last_daily_summary": "2026-06-04",
@@ -3795,7 +3803,7 @@
   "last_target_alert_ts": {},
   "portfolio_alert_state": {
     "drawdown": "ON",
-    "ltv": "ON",
+    "ltv": "OFF",
     "apy_neg": "ON",
     "delev_jup_lend_jlp_usdc": "OFF",
     "delev_kamino_sol_usdc": "OFF",
@@ -3805,7 +3813,7 @@
     "delev_aave_arb": "OFF",
     "delev_aave_base": "OFF",
     "delev_vaE4WWZ6": "OFF",
-    "delev_SHhD3ZrD": "ON",
+    "delev_SHhD3ZrD": "OFF",
     "delev_2Y1V4mnW": "OFF",
     "delev_HutJLKP1": "OFF",
     "delev_GZd2pWzq": "OFF",
